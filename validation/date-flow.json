@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-04T20:24:34.399Z",
+  "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
+  "finalVisuallyTestedSourceCommit": "ba5a9d2d7a55e75443581f05ac6860ace2d41653",
+  "browser": "Native Windows desktop Chrome",
+  "checks": {
+    "defaultDatesDerived28Days": true,
+    "defaultObservedExact45AndTarget61": true,
+    "observedAndTargetMedian80And95Visible": true,
+    "arbitraryLeapInterval320Equity8Events2DaysTarget20": true,
+    "arbitraryNonWeekAsOf1250Equity47Events30DaysTarget63": true,
+    "reversedDatesShowHelpfulErrorAndHideResults": true,
+    "nonWeekComparison5DecemberUses47Events": true,
+    "datedActual1200Inside80And95At61_66Percentile": true,
+    "outsideAndZeroActualsTested": true,
+    "zeroActualOmittedOnLogWithMessage": true,
+    "datedActualFixturesCleared": true,
+    "existingWeeklyEntryRetained": true,
+    "weeklyAndDatedSessionStoresIndependent": true,
+    "calculatorLongShortRRR1And2NativePass": true,
+    "nativeFloatingInputAndReturnPass": true,
+    "calculatorIndexHashUnchanged": true,
+    "calendarDatesOnWeeklyTableAndChart": true,
+    "mergedRiskPerTradeTitleNoHelper": true,
+    "finalCleanLinearViews12_26_52": true,
+    "finalCleanLogViews12_26_52": true,
+    "selectedModelDateGuideLabeled": true,
+    "decorativeDotsRemoved": true,
+    "actualDateValueLabelsAndVisibleKey": true,
+    "finalUserDisplayRestored52Modeled26ShownLogUSD": true
+  },
+  "examples": {
+    "default": {
+      "startDate": "2026-11-06",
+      "asOfDate": "2026-12-04",
+      "start": 500,
+      "recordedEvents": 45,
+      "elapsedDays": 28,
+      "targetDate": "2026-12-14",
+      "targetEvents": 61,
+      "observedMedian": 1066.6475029107778,
+      "targetMedian": 1448.6284811210007
+    },
+    "nonWeek": {
+      "asOfDate": "2026-12-06",
+      "elapsedDays": 30,
+      "events": 47,
+      "start": 1250,
+      "targetDate": "2026-12-16",
+      "targetEvents": 63
+    }
+  },
+  "screenshots": [],
+  "notes": [
+    "Native date workflow was tested over successive releases; final marker cleanup and labels inspected on exact final source commit above. Original calculator runtime source hash stayed unchanged throughout.",
+    "The pre-existing week10 session entry was retained as entered; the app does not assert that it is a confirmed real balance. Only dated QA fixtures introduced in this pass were cleared.",
+    "Screenshot of dated comparison uses a disposable 1200 test entry on 5 Dec, then cleared. Chrome tabs/address/bookmarks cropped from public screenshots. External voice-chat overlay obscures parts of the plot in some captures; the model-date header and visible actual key were inspected clear of it.",
+    "Weekly table rendering and dated table contents/session logic are covered by UI regression; CSV was not saved to the user Downloads folder. Source workbook remained untouched and locked access was not retried.",
+    "All updated source, specification, skill and tests are saved in this repository. Installed skill matches repository skill source."
+  ],
+  "automatedEvidence": [
+    "current.json",
+    "date-timezones.json",
+    "live-http.json"
+  ],
+  "localScreenshotNames": [
+    "risk-title-final.jpg",
+    "dates-now-target.jpg",
+    "dated-comparison.jpg",
+    "clean-log-final.jpg",
+    "clean-linear-final.jpg"
+  ],
+  "screenshotPublication": {
+    "status": "Blocked by automatic approval review; images retained locally, not committed",
+    "reason": "Browser captures may contain user-specific financial or browsing information; approval for these exact image payloads and public destination is required."
+  }
+}
