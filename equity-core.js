@@ -1,6 +1,14 @@
 (function(root){
 'use strict';
+function dateDay(iso){
+ if(typeof iso!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(iso))throw Error('Enter valid calendar dates.');
+ const ms=Date.parse(iso+'T00:00:00Z');if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,10)!==iso)throw Error('Enter valid calendar dates.');return ms/86400000;
+}
+function dateAdd(iso,days){const value=dateDay(iso)+days;if(!Number.isInteger(days)||!Number.isFinite(value))throw Error('Use whole calendar days.');const d=new Date(value*86400000);if(!Number.isFinite(d.getTime()))throw Error('Date is outside the supported range.');const result=d.toISOString().slice(0,10);dateDay(result);return result;}
+function datePlan(o){const days=dateDay(o.asOfDate)-dateDay(o.startDate);if(days<=0)throw Error('Recorded-events-as-of date must be after the start date.');if(!Number.isInteger(o.ahead)||o.ahead<0||o.ahead>36500)throw Error('In X calendar days must be a whole number from 0 to 36,500.');const expected=o.events*(days+o.ahead)/days,trades=Math.floor(expected+.5);if(!Number.isFinite(expected)||trades>50000)throw Error('Target date exceeds 50,000 events. Reduce days ahead or trading pace.');return {days,targetDate:dateAdd(o.asOfDate,o.ahead),expected,trades,horizonDate:dateAdd(o.startDate,o.weeks*7)};}
+function endpoint(o,trades){if(!Number.isInteger(trades)||trades<0||trades>50000)throw Error('Event endpoint must be 0–50,000.');const s=validate(o),ks=quantiles(distribution(trades,o.p/100));return {trades,ks,logs:ks.map(k=>Math.log(o.start)+k*Math.log1p(s.win)+(trades-k)*Math.log1p(-s.loss))};}
 function validate(o){
+ if(o.startDate!==undefined&&datePlan(o).days!==o.days)throw Error('Elapsed days must match the selected dates.');
  const keys=['start','p','weeks','events','days','margin','leverage','move','rrr'];
  for(const k of keys)if(!Number.isFinite(o[k]))throw Error('Enter a number in every assumption field.');
  if(o.start<=0||o.p<0||o.p>100||!Number.isInteger(o.weeks)||o.weeks<1||o.weeks>520||o.events<=0||o.days<=0||o.margin<=0||o.margin>100||o.leverage<=0||o.move<=0||o.rrr<=0)throw Error('Use positive inputs, a 0–100% win rate, margin up to 100%, and 1–520 whole weeks.');
@@ -30,9 +38,9 @@ function model(o){
  for(let week=0;week<=o.weeks;week++){
   const trades=Math.floor(week*s.rate+.5),ks=quantiles(distribution(trades,o.p/100));
   const logs=ks.map(k=>Math.log(o.start)+k*Math.log1p(s.win)+(trades-k)*Math.log1p(-s.loss));
-  rows.push({week,trades,ks,logs});
+  rows.push({week,trades,ks,logs,...(o.startDate?{date:dateAdd(o.startDate,week*7)}:{})});
  }
- return {options:o,rate:s.rate,loss:s.loss,win:s.win,rows};
+ const plan=o.startDate?datePlan(o):null;return {options:o,rate:s.rate,loss:s.loss,win:s.win,rows,...(plan?{dates:plan,target:{...endpoint(o,plan.trades),date:plan.targetDate}}:{})};
 }
 function percentile(o,week,balance){
  const s=validate(o);if(!Number.isInteger(week)||week<0||week>o.weeks||!Number.isFinite(balance)||balance<0)throw Error('Actual balance needs a valid modeled week and a non-negative finite balance.');
@@ -42,6 +50,6 @@ function percentile(o,week,balance){
  for(let k=0;k<=n;k++){const logE=Math.log(o.start)+k*Math.log1p(s.win)+(n-k)*Math.log1p(-s.loss);if(Math.abs(logE-logActual)<=1e-10)tie+=a[k];else if(logE<logActual)below+=a[k];}
  return Math.min(100,Math.max(0,100*(below+.5*tie)));
 }
-const api={validate,distribution,quantiles,logBalance,model,percentile};
+const api={dateDay,dateAdd,datePlan,endpoint,validate,distribution,quantiles,logBalance,model,percentile};
 if(typeof module!=='undefined')module.exports=api;else root.EquityCore=api;
 })(typeof self!=='undefined'?self:globalThis);

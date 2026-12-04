@@ -55,10 +55,13 @@ The calculator has a narrow layout, two-column inputs and a three-column Entry/S
 | Win probability | 67 | Percentage 0–100 inclusive; independent wins |
 | Projected weeks | 12 | Whole modeled elapsed weeks, 1–520 |
 | Recorded trade events | 45 | Positive finite event count used to infer average pace |
-| Elapsed calendar days | 28 | Positive finite days including weekends |
+| Start date | 6 Nov 2026 | Selected date corresponding to starting equity |
+| Recorded events as of | 4 Dec 2026 | Selected fixed observation date, after start; does not advance automatically |
+| Elapsed calendar days | 28 | Read-only difference of as-of minus start, including weekends |
+| In X calendar days | 10 | Whole days 0–36,500 ahead of as-of date |
 | Margin | 50 | Percentage of current equity, >0 and ≤100 |
 | Position leverage | 10 | Positive finite multiple of margin |
-| Loss move | 1.1 | Positive finite percentage of position notional |
+| Risk per trade | 1.1 | Positive finite percentage of position value; helper states % of position, not equity |
 | Win / loss payoff ratio | 1 | Positive finite ratio; win move = loss move × payoff |
 
 Assumptions regenerate automatically on initial load/restoration. After edits the old chart/table are hidden and a Regenerate action is required. No stale projection is presented as current. A running worker is terminated on new edits/generation. This model's payoff and position move are independent of the trade calculator's own risk/RRR inputs.
@@ -69,7 +72,7 @@ For current equity E, margin = E × margin%/100; position = margin × leverage; 
 
 Confirmed default example: E=800 → margin400 → position4000 → P&L ±44 → E844 or756. Equity changes ±5.5%, not ±1.1%. Defaults represent 67 independent wins per 100 opportunities in probability terms, not a guaranteed fixed number of wins in every block of 100.
 
-Average events/week T=recordedEvents×7/elapsedCalendarDays. Week w endpoint n(w)=floor(w×T+0.5), including n(0)=0. Default T=11.25, 2.25 per weekday on average, endpoints 11,23,34,45. Calendar days include weekends; no weekend trades are scheduled. No dated daily trading calendar or actual historical week balances are inferred. More generally the user is specifying an average weekly event pace, not precise within-week order times.
+Average events/week T=recordedEvents×7/elapsedCalendarDays. Week w endpoint n(w)=floor(w×T+0.5), including n(0)=0. Default T=11.25, 2.25 per weekday on average, endpoints 11,23,34,45. Calendar days include weekends; no weekend trades are scheduled. Selected dates label elapsed weekly endpoints; no dated daily trading calendar or actual historical week balances are inferred. More generally the user is specifying an average weekly event pace, not precise within-week order times.
 
 The original Python horizon is 850 events, with a final capped weekly bucket; the app instead models the entered number of full elapsed weeks. At default pace 76 full weeks means 855 events, not the source's capped 850. Exact n=850 quantiles remain a validation reference. Default app horizon is 12 weeks, not an assumed historical week four or a fixed 850-event simulation.
 
@@ -84,11 +87,11 @@ The calculation runs in a Web Worker. Horizon is capped at 520 weeks and final e
 ### Chart, table and actual comparisons
 
 - Chart defaults to first 12 weeks (capped by modeled horizon); alternatives first26/all. Linear and logarithmic scales. Shaded central 95%/80% bands, median line, actual markers. Hover titles include values; all data also appear in the table. Both chart scales display actual monetary amounts, never raw log values or powers of ten. Display currency defaults to GBP (£), with USD ($), EUR (€) or account units available; this changes labels only, not balances or exchange rates. The y-axis is labelled Equity plus its currency/unit. Linear ticks use sensible 1/2/5 step spacing; log ticks use actual 1/2/5 monetary amounts at appropriate decades. Large ticks may spell out billion/trillion/quadrillion. Log scale is explained as multiplication rather than equal cash steps. Zero actuals are omitted from log plots with a message, but remain in the table.
-- Week-by-week table includes week0, cumulative event count, five quantiles, entered actual and its percentile. Scrollable table supports the whole modeled horizon. Display balances have at most two decimals, currency symbols and thousands separators; positive balances below 0.01 are labelled below that display precision. Underlying calculation is unrounded.
+- Week-by-week table includes week0, calendar date, cumulative event count, five quantiles, entered actual and its percentile. Scrollable table supports the whole modeled horizon. Display balances have at most two decimals, currency symbols and thousands separators; positive balances below 0.01 are labelled below that display precision. Underlying calculation is unrounded.
 - The comparison section shows an orange Equity value range summary for the selected week even with actual balance blank: week/event count, currency, median, central 80% lower–upper and central 95% lower–upper, taken directly from the same weekly quantile logs as chart/table. Changing week or display currency updates immediately, independently of chart scale/horizon; regenerating assumptions updates the summary and any recorded actual percentile. Invalid/blank comparison weeks show a bounded validation message. No actual is created by viewing a range.
-- Actual week defaults1; actual balance starts blank. Valid week is integer 0 through modeled horizon; balance finite and ≥0. Entering a week replaces that week's prior entry, not a fabricated new observation. Percentile=100×(probability below actual + half probability tied). Ties compare log balances within 1e−10. Week0 at start equity is 50th midrank percentile. Zero balance has percentile0 because supported model balances stay positive. Percentiles are comparisons, not next-trade forecasts.
+- Actual week defaults1 and the selected comparison week is session-persisted; actual balance starts blank. Valid week is integer 0 through modeled horizon; balance finite and ≥0. Entering a week replaces that week's prior entry, not a fabricated new observation. Percentile=100×(probability below actual + half probability tied). Ties compare log balances within 1e−10. Week0 at start equity is 50th midrank percentile. Zero balance has percentile0 because supported model balances stay positive. Percentiles are comparisons, not next-trade forecasts.
 - Changed assumptions recalculate entered actuals' percentiles. Actuals outside a shortened horizon remain in session but are omitted from that shorter chart/table; re-extending the horizon exposes them again. Clear removes all actual entries. Session actuals are not a permanent ledger or cross-device sync.
-- CSV download includes week,event count, five unrounded representable quantiles, actual and midrank percentile for all modeled weeks. Out-of-range numeric values are explicitly labelled. Download is created client-side; no upload.
+- CSV download includes week,ISO calendar date,event count, five unrounded representable quantiles, actual and midrank percentile for all modeled weeks. Out-of-range numeric values are explicitly labelled. Download is created client-side; no upload.
 
 ## 4. Provenance, maintainability and acceptance checks
 
@@ -104,3 +107,13 @@ Native desktop Chrome verification and inspected screenshots are recorded in val
 Modeling stylesheet/scripts and worker imports use a release query parameter so a normal load does not combine new HTML with cached old chart scripts. Update that token on scoped asset releases.
 
 Chart display horizon changes redraw immediately without regeneration; they cannot extend the computed model. A visible note states the displayed endpoint and modeled total, and instructs increasing Projected weeks and regenerating if a requested display window exceeds that total.
+
+### Linked dates and independent target endpoint
+
+Date inputs use ISO calendar dates. UTC integer day arithmetic avoids DST/timezone shifts; invalid dates and as-of dates equal to or before start are rejected. Starting equity belongs to start date. Recorded events belong to the fixed selected as-of date. Elapsed days are derived, never an independent editable assumption. Date/ahead edits follow the same invalidate/terminate/regenerate flow as other assumptions and are session-restored. Older saved states without dates use the documented defaults and derived days.
+
+Expected cumulative target events = recordedEvents × (elapsedDays + daysAhead) / elapsedDays; modeled target count = floor(expected + 0.5). Default 45 events / 28 days and 10 days ahead gives 61.0714 expected, 61 modeled after-event events on 14 Dec 2026, not the workbook rounded-pace 65. At daysAhead=0, the recorded 45-event endpoint is retained. The target uses the same binomial quantile engine and position sizing, independently of Projected weeks/chart window; no lookup clamping to weekly rows or single random path. Target count separately capped at 50,000; invalid target inputs invalidate the displayed projection, rather than showing stale output.
+
+Key dates panel states start/equity, as-of/events, derived days, unrounded average pace (display rounded only), target date and cumulative expected/modeled events, target median and central 80%/95% in selected display currency. Total Projected weeks remains weeks FROM START, with endpoint date shown explicitly (12 weeks from 6 Nov ends 29 Jan 2027). Weekly table/CSV, chart ticks/tooltips and comparison summary carry dates start + 7×week. Chart scale/window/currency changes retain date/target semantics. Actuals remain week-keyed; changing start date relabels their dates, not a date-indexed ledger. No weekend scheduling or automatic moving as-of date is implied.
+
+Historical Python reference retains original source provenance; the browser's linked dates use the user's confirmed unrounded empirical pace and exact after-event distributions, replacing historical rounded/day and pre-event single-path lookup behavior.

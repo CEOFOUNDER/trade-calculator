@@ -18,7 +18,7 @@ One HTML file; no dependencies or broker connection. Run node test.cjs. Invalid 
 
 ## Equity Modeling view
 
-Open equity.html from the app navigation. Editable starting equity, win probability, projected weeks, recorded events/calendar days, current-equity margin fraction, leverage, position loss move and payoff. Defaults reproduce the confirmed strategy: 500 start, 67% wins, 50% current-equity margin, 10x position, +/-1.1% of position, 1:1. At equity 800, position 4000 gives +/-44, not +/-8.80.
+Open equity.html from the app navigation. Editable starting equity, win probability, projected weeks, recorded events with selected start/as-of dates and derived calendar days, current-equity margin fraction, leverage, position loss move and payoff. Defaults reproduce the confirmed strategy: 500 start, 67% wins, 50% current-equity margin, 10x position, +/-1.1% of position, 1:1. At equity 800, position 4000 gives +/-44, not +/-8.80.
 
 Exact binomial weekly quantiles use the same independent multiplicative model as reference/simulate.py. No Monte Carlo noise or server is needed. Pace is 45/28*7=11.25 events/week, 2.25/weekday. Cumulative half-up endpoints: 11,23,34,45. Default projection is 12 full modeled weeks; horizon is editable. The Python source's 850-event horizon is retained as a validation reference, not a hardcoded app cap or a claim about elapsed historical weeks.
 
@@ -33,3 +33,5 @@ Full maintained functional reference for both tools: [FUNCTIONAL_SPEC.md](FUNCTI
 Run `node verify.cjs` for the complete local check/evidence bundle. [Live HTTP/source verification](validation/live-http.json) records exact runtime asset hashes and HTTP 200 responses. Recheck after deployment with `node live-verify.cjs <app-source-commit>`. Native visual testing initially required the user to open the app in Chrome. The resumed visual pass and screenshots are recorded in validation/visual.json.
 
 The chart y-axis shows Equity (GBP/USD/EUR/account units) and readable monetary tick labels on both linear and logarithmic scales. Currency selection changes display only, with no FX conversion. Floating-window close restores the calculator to its original position relative to navigation.
+
+Linked date defaults: 6 Nov 2026 start at 500; 45 events as of 4 Dec 2026 → 28 elapsed calendar days. In 10 calendar days → 14 Dec 2026, 61 cumulative modeled events at unrounded 45/28 pace. Target median/80%/95% are after-event exact distributions independent of chart horizon. Weekly table, CSV, comparisons and chart carry dates. The historical Python remains unchanged.
