@@ -29,3 +29,5 @@ Run node test.cjs and node equity-test.cjs. The latter checks source n=850 exact
 Reusable skill: skills/trade-calculator-guardrails/SKILL.md, also installed as $trade-calculator-guardrails in the user's personal Codex skills directory. Native floating-window behavior must be tested in a supported desktop browser; embedded-browser checks alone do not prove OS window movement.
 
 Full maintained functional reference for both tools: [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md). Current durable validation evidence: [validation/current.json](validation/current.json). Run `node ui-test.cjs` for chart/table/actuals and navigation/session logic checks; these are not visual browser tests.
+
+Run `node verify.cjs` for the complete local check/evidence bundle. [Live HTTP/source verification](validation/live-http.json) records exact runtime asset hashes and HTTP 200 responses. Recheck after deployment with `node live-verify.cjs <app-source-commit>`. Native visual testing was blocked by Computer Use's browser-URL safety check; this limitation is recorded rather than being represented as a passing screenshot test.
