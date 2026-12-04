@@ -61,7 +61,7 @@ The calculator has a narrow layout, two-column inputs and a three-column Entry/S
 | In X calendar days | 10 | Whole days 0–36,500 ahead of as-of date |
 | Margin | 50 | Percentage of current equity, >0 and ≤100 |
 | Position leverage | 10 | Positive finite multiple of margin |
-| Risk per trade | 1.1 | Positive finite percentage of position value; helper states % of position, not equity |
+| Risk per trade (% of position value) | 1.1 | Single title above input; positive finite percentage of position value, not equity; no separate helper below |
 | Win / loss payoff ratio | 1 | Positive finite ratio; win move = loss move × payoff |
 
 Assumptions regenerate automatically on initial load/restoration. After edits the old chart/table are hidden and a Regenerate action is required. No stale projection is presented as current. A running worker is terminated on new edits/generation. This model's payoff and position move are independent of the trade calculator's own risk/RRR inputs.
