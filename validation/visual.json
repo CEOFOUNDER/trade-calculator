@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checkedDate": "2026-12-04",
+  "browser": "Native desktop Google Chrome on Windows, connected after user opened the authorized app URL",
+  "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
+  "visuallyTestedFunctionalCommit": "7296c3851f1ab5ac6f2b8d14bea4aabb1e24530a",
+  "checks": {
+    "calculatorLongAndShortDisplayedExclusively": true,
+    "calculatorRRR1And2UpdatedSLTP": true,
+    "calculatorInputsAndDirectionSurvivedModelNavigation": true,
+    "nativePictureInPictureWindowCreated": true,
+    "nativeFloatingInputsUpdatedResults": true,
+    "nativeFloatingTitleBarDragPerformed": true,
+    "returnToTabRetainedInputsAndDirection": true,
+    "navigationRemainedAboveCalculatorAfterRestoreFix": true,
+    "modelDefaultSizingDisplayedFivePointFivePercentEquityChange": true,
+    "weeklyEndpointsDisplayed11_23_34_45": true,
+    "twelveAndTwentySixWeekProjectionsGenerated": true,
+    "central80And95BandsAndMedianInspected": true,
+    "linearAndLogAxesDisplayedPoundAmountsAndEquityGBPUnit": true,
+    "weeklyTableDisplayedGBPAmounts": true,
+    "temporaryWeek0Balance500Produced50thMidrankPercentile": true,
+    "temporaryActualMarkerInspected": true,
+    "zeroElapsedDaysRejectedAndProjectionHidden": true,
+    "validInputsRegeneratedAfterError": true,
+    "temporaryActualFixturesCleared": true,
+    "finalModelHorizonRestoredTo12Weeks": true,
+    "modelAndCalculatorSessionStatesStayedSeparate": true
+  },
+  "screenshots": [
+    "screenshots/floating-calculator.jpg",
+    "screenshots/calculator-restored.jpg",
+    "screenshots/model-log-gbp.jpg",
+    "screenshots/model-linear-26-weeks.jpg",
+    "screenshots/model-linear-12-weeks.jpg",
+    "screenshots/model-actual-marker.jpg",
+    "screenshots/model-table-gbp.jpg",
+    "screenshots/actual-percentile-fixture.jpg"
+  ],
+  "screenshotNotes": "Screenshots were actually inspected. Chrome tabs, address and bookmark bars were cropped from parent-window screenshots before publication. The external voice-call overlay seen over part of some captures is not part of the app. Floating-window screenshot has only its own site/title controls. No actual user balances were supplied; 500 at week0 was a temporary QA fixture, then cleared.",
+  "resolvedIssues": [
+    "User opened the known app in Chrome, resolving earlier URL-discovery safety blockage without bypass.",
+    "Returning from the floating window previously placed navigation below main; original DOM position is now restored via a marker and native retest passed.",
+    "Log axis formerly used powers of ten; both scales now show actual monetary amounts and currency/unit, verified in rendered Chrome.",
+    "Hard refresh showed a cached older chart script during deployment; release query parameters were added to prevent mixing new HTML with old modeling assets. This final cache-metadata change does not change the tested formulas or monetary formatting."
+  ],
+  "limits": "Initial floating position is browser-controlled. Title-bar drag was exercised, but absolute screen coordinates are not recorded. CSV generation is covered by implementation/source review; this pass did not save a browser download to the user's Downloads folder."
+}
