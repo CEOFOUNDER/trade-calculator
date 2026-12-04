@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T19:32:15.113Z",
+  "checkedAt": "2026-12-04T19:44:43.924Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -62,13 +62,13 @@
   },
   "sourceSha256": {
     "index.html": "e264c52eb2ad5587315be5b1ce00c66721282ae64a4a12dc3804c007213a2c25",
-    "equity.html": "dae1fa45bb90eadd17b4a5ba08b40352e576ce45e7b9851db98aa9f853cfb25e",
+    "equity.html": "57c27f654ebaed9f09e1546ca99e333133bb32bb3d7db35bfa9c6e5fec4c68fe",
     "equity-core.js": "aae7846b1ac90e4cd1827cdaf3f80507ac271ea005479dc1e1b15628aebb1a83",
     "equity-worker.js": "6cc73f418b9cb5bf38193e9852f595f691c29671235df02cdfaeabc783b45fcd",
-    "equity-ui.js": "364cd0bff03d2fadde67cb8675a89386df825f2a4c9e77db41e7333b0a3b5b2e",
-    "equity.css": "893efb1024304ce5717b655bc4af7484c2368f39d015411dc6a625081d8a01cb",
-    "FUNCTIONAL_SPEC.md": "6415a2eea1f4cb0318e9f7095f96b766a4db0fb406cdbe8c6ff9b7cb64696fe4",
-    "skills/trade-calculator-guardrails/SKILL.md": "7b93b3b9c1fcbb464081424745ec91328c049a28139f76a311c4ef0b0f8e8571",
+    "equity-ui.js": "1ae5d18f8a929f5847bcaeee1d14e5249166d8d191f05a3037dc78351d446ec1",
+    "equity.css": "48a5c83efb36932ebd2d617192bb53560833522eccb437df4d7d3c504bb22398",
+    "FUNCTIONAL_SPEC.md": "c44b5bcd3986f58ca1e3c80b0ff958cd4c409937692172350091c461068f78ed",
+    "skills/trade-calculator-guardrails/SKILL.md": "fa899356aa296442bd85c895ce7ea264d96523f175c31df50023c5ad14c4177b",
     "reference/simulate.py": "60cd78bfee9cb930742ce03ffefe5f66087918077d8865827a9f1188a12ec3f7",
     "reference/chart_template.html": "35fb52fffe8b820bea6820b2d0dd6b10fa32fb389e566a6412b06f4015f8c360",
     "reference/README.txt": "5393e5aa55b26b314bcaa8e50769dd0b4ae6056abe97653fa53a2a72855db541",
