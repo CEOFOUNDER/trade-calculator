@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T20:04:41.686Z",
+  "checkedAt": "2026-12-04T20:10:39.052Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -10,12 +10,12 @@
     },
     "equity-test.cjs": {
       "passed": true,
-      "output": "PASS: confirmed ±44 sizing, half-up weekly pace, binomial PMF, validated n=850 reference quantiles, tied actual percentiles, 0/100% wins, invalid inputs and bounded 520-week log-space calculation.\nPASS: linked dates, 45 observed / 61 target events, leap/DST calendar arithmetic, bounds, weekly dates, independent target quantiles.\nPASS: arbitrary balances, event counts and year/leap/DST date pairs; independent target/weekly sizing and dates.",
+      "output": "PASS: confirmed ±44 sizing, half-up weekly pace, binomial PMF, validated n=850 reference quantiles, tied actual percentiles, 0/100% wins, invalid inputs and bounded 520-week log-space calculation.\nPASS: linked dates, 45 observed / 61 target events, leap/DST calendar arithmetic, bounds, weekly dates, independent target quantiles.\nPASS: arbitrary balances, event counts and year/leap/DST date pairs; independent target/weekly sizing and dates.\nPASS: arbitrary comparison dates, exact observation count, non-week endpoints, independent horizon, unrounded boundary membership and midrank percentile.",
       "error": ""
     },
     "ui-test.cjs": {
       "passed": true,
-      "output": "PASS: UI worker completion; 13/27 table rows; empty actuals; actual percentile/overlay; finite SVG coordinates; linear/log zero handling; changed-assumption invalidation; horizon edits; session state; trade navigation values and direction. Rendering logic tested without visual browser verification.\nPASS: monetary linear/log axis labels and currency; floating close retains original navigation order and state.",
+      "output": "Date UI assertions cover default and arbitrary equity/events/date pairs, derived days, target and observation ranges, weekly dates, edited actual percentiles, session restoration and legacy state migration.\nPASS: UI worker completion; 13/27 table rows; empty actuals; actual percentile/overlay; finite SVG coordinates; linear/log zero handling; changed-assumption invalidation; horizon edits; session state; trade navigation values and direction. Rendering logic tested without visual browser verification.\nPASS: monetary linear/log axis labels and currency; floating close retains original navigation order and state.",
       "error": ""
     }
   },
@@ -62,13 +62,13 @@
   },
   "sourceSha256": {
     "index.html": "e264c52eb2ad5587315be5b1ce00c66721282ae64a4a12dc3804c007213a2c25",
-    "equity.html": "a710d4e8459f1489cfe495d08890c49910ec5a4021c3774a383bc29fe9de82e1",
-    "equity-core.js": "d706d7138607c119d5eaf55b39b695997604511e43d4d487ea101ac2f21c1b19",
-    "equity-worker.js": "9d771f66afd80e80ecc68928b5dba95c970b57f0ea21e3c0e0a47192ed1e4343",
-    "equity-ui.js": "c76e7cf6f30669680b1074cb34efa0b81d7551977b14ad888c65a1015d19943d",
-    "equity.css": "250db913d131b5b82755d57f1599cbc67b4e268539c7e3da7bd5c93695cbbf52",
-    "FUNCTIONAL_SPEC.md": "eda49e791bcaf2c6460ad4b16c44f4785a4294b3b9698a60bed0306e9b55b83d",
-    "skills/trade-calculator-guardrails/SKILL.md": "0e90ca22d2b38378cb91aced6f625391d1687cc8e501c6634b7e4cf8ddc40310",
+    "equity.html": "d8e95f2e978cdf5ffb0a0fffaee88e1cf92e9ab287c951c59c6bae4cdfa27f54",
+    "equity-core.js": "9a96b9dab4fb945ca907fbb2b2148c54d6839b0422562e06bda53854da781b59",
+    "equity-worker.js": "91503d9750a61c112f585a43c097a83e3279f2e321e2555f575dfae17762bec3",
+    "equity-ui.js": "be50facd66ea3b2744d621fc30abf0a15a8fd704293c6ace6f7d50174966bab2",
+    "equity.css": "26d29d490292de10ffaf83e3d734ce63ad65992ff40bd1db3f92e2fe2c6977e3",
+    "FUNCTIONAL_SPEC.md": "86ec42ea3611253f54ab3d7e1045cf9e143c4951e9f0bd3e450f90215ec9d2ed",
+    "skills/trade-calculator-guardrails/SKILL.md": "0f3fdbe78efd57abd0d4319cea2b6e3258fa9c2a9f1f9f73a4964579705c2f6f",
     "reference/simulate.py": "60cd78bfee9cb930742ce03ffefe5f66087918077d8865827a9f1188a12ec3f7",
     "reference/chart_template.html": "35fb52fffe8b820bea6820b2d0dd6b10fa32fb389e566a6412b06f4015f8c360",
     "reference/README.txt": "5393e5aa55b26b314bcaa8e50769dd0b4ae6056abe97653fa53a2a72855db541",

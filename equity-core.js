@@ -8,6 +8,7 @@ function dateAdd(iso,days){const value=dateDay(iso)+days;if(!Number.isInteger(da
 function datePlan(o){const days=dateDay(o.asOfDate)-dateDay(o.startDate);if(days<=0)throw Error('Recorded-events-as-of date must be after the start date.');if(!Number.isInteger(o.ahead)||o.ahead<0||o.ahead>36500)throw Error('In X calendar days must be a whole number from 0 to 36,500.');const expected=o.events*(days+o.ahead)/days,trades=Math.floor(expected+.5);if(!Number.isFinite(expected)||trades>50000)throw Error('Target date exceeds 50,000 events. Reduce days ahead or trading pace.');return {days,targetDate:dateAdd(o.asOfDate,o.ahead),expected,trades,horizonDate:dateAdd(o.startDate,o.weeks*7)};}
 function endpoint(o,trades){if(!Number.isInteger(trades)||trades<0||trades>50000)throw Error('Event endpoint must be 0–50,000.');const s=validate(o),ks=quantiles(distribution(trades,o.p/100));return {trades,ks,logs:ks.map(k=>Math.log(o.start)+k*Math.log1p(s.win)+(trades-k)*Math.log1p(-s.loss))};}
 function validate(o){
+ if(o.startDate!==undefined&&!Number.isInteger(o.events))throw Error('Recorded trade events must be a positive whole count.');
  if(o.startDate!==undefined&&datePlan(o).days!==o.days)throw Error('Elapsed days must match the selected dates.');
  const keys=['start','p','weeks','events','days','margin','leverage','move','rrr'];
  for(const k of keys)if(!Number.isFinite(o[k]))throw Error('Enter a number in every assumption field.');
@@ -42,14 +43,18 @@ function model(o){
  }
  const plan=o.startDate?datePlan(o):null;return {options:o,rate:s.rate,loss:s.loss,win:s.win,rows,...(plan?{dates:plan,observed:{...endpoint(o,Math.floor(o.events+.5)),date:o.asOfDate},target:{...endpoint(o,plan.trades),date:plan.targetDate}}:{})};
 }
+function datePoint(o,date){validate(o);const elapsed=dateDay(date)-dateDay(o.startDate);if(elapsed<0)throw Error('Comparison date must be on or after the start date.');const expected=elapsed*o.events/o.days,trades=date===o.asOfDate?o.events:Math.floor(expected+.5);return {...endpoint(o,trades),date,elapsed,week:elapsed/7,expected,recordedEndpoint:date===o.asOfDate};}
+function percentileAtEvents(o,n,balance){
+ const s=validate(o);if(!Number.isInteger(n)||n<0||n>50000||!Number.isFinite(balance)||balance<0)throw Error('Use a non-negative finite actual balance and a valid event count.');
+ if(balance===0)return 0;const a=distribution(n,o.p/100),logActual=Math.log(balance);let below=0,tie=0;
+ for(let k=0;k<=n;k++){const logE=Math.log(o.start)+k*Math.log1p(s.win)+(n-k)*Math.log1p(-s.loss);if(Math.abs(logE-logActual)<=1e-10)tie+=a[k];else if(logE<logActual)below+=a[k];}return Math.min(100,Math.max(0,100*(below+.5*tie)));
+}
+function comparison(o,date,balance){const point=datePoint(o,date),pct=percentileAtEvents(o,point.trades,balance),log=balance===0?-Infinity:Math.log(balance),inside=(lo,hi)=>log>=point.logs[lo]-1e-10&&log<=point.logs[hi]+1e-10;return {...point,balance,percentile:pct,inside80:inside(1,3),inside95:inside(0,4)};}
 function percentile(o,week,balance){
  const s=validate(o);if(!Number.isInteger(week)||week<0||week>o.weeks||!Number.isFinite(balance)||balance<0)throw Error('Actual balance needs a valid modeled week and a non-negative finite balance.');
  if(balance===0)return 0;
- const n=Math.floor(week*s.rate+.5),a=distribution(n,o.p/100),logActual=Math.log(balance);
- let below=0,tie=0;
- for(let k=0;k<=n;k++){const logE=Math.log(o.start)+k*Math.log1p(s.win)+(n-k)*Math.log1p(-s.loss);if(Math.abs(logE-logActual)<=1e-10)tie+=a[k];else if(logE<logActual)below+=a[k];}
- return Math.min(100,Math.max(0,100*(below+.5*tie)));
+ return percentileAtEvents(o,Math.floor(week*s.rate+.5),balance);
 }
-const api={dateDay,dateAdd,datePlan,endpoint,validate,distribution,quantiles,logBalance,model,percentile};
+const api={datePoint,comparison,percentileAtEvents,dateDay,dateAdd,datePlan,endpoint,validate,distribution,quantiles,logBalance,model,percentile};
 if(typeof module!=='undefined')module.exports=api;else root.EquityCore=api;
 })(typeof self!=='undefined'?self:globalThis);

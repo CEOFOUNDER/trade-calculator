@@ -35,3 +35,5 @@ Run `node verify.cjs` for the complete local check/evidence bundle. [Live HTTP/s
 The chart y-axis shows Equity (GBP/USD/EUR/account units) and readable monetary tick labels on both linear and logarithmic scales. Currency selection changes display only, with no FX conversion. Floating-window close restores the calculator to its original position relative to navigation.
 
 Linked date defaults: 6 Nov 2026 start at 500; 45 events as of 4 Dec 2026 → 28 elapsed calendar days. In 10 calendar days → 14 Dec 2026, 61 cumulative modeled events at unrounded 45/28 pace. Target median/80%/95% are after-event exact distributions independent of chart horizon. Weekly table, CSV, comparisons and chart carry dates. The historical Python remains unchanged.
+
+Compare actual equity on any selected date, including dates between weekly endpoints. Same-date modeled median/80%/95%, actual range membership and midrank percentile use the exact event distribution. NOW/as-of and In X Days are modeled references, never assumed actuals. Dated points are placed at their exact elapsed-day position on the chart. Existing weekly comparison and balances are retained.
