@@ -27,3 +27,5 @@ Median and central 80%/95% prediction ranges are pointwise, not whole-path cover
 Run node test.cjs and node equity-test.cjs. The latter checks source n=850 exact quantiles, sizing, weekly pace, percentile ties and bounds. Original Python simulator, its chart template and validation are in reference/. Source workbook is user-owned and not committed. Original pre-extension calculator files are in baseline/, with its source commit recorded there.
 
 Reusable skill: skills/trade-calculator-guardrails/SKILL.md, also installed as $trade-calculator-guardrails in the user's personal Codex skills directory. Native floating-window behavior must be tested in a supported desktop browser; embedded-browser checks alone do not prove OS window movement.
+
+Full maintained functional reference for both tools: [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md). Current durable validation evidence: [validation/current.json](validation/current.json). Run `node ui-test.cjs` for chart/table/actuals and navigation/session logic checks; these are not visual browser tests.

@@ -7,6 +7,8 @@ description: Update and publish Gilles Bonelli's Trade Calculator and Equity Mod
 
 Source of truth: [CEOFOUNDER/trade-calculator](https://github.com/CEOFOUNDER/trade-calculator). Live: https://ceofounder.github.io/trade-calculator/ . Static client-side GitHub Pages, main branch, repository root. No API keys, AI calls, backend, installs or dependencies are needed.
 
+Read [FUNCTIONAL_SPEC.md](../../FUNCTIONAL_SPEC.md) from the repository before changing either tool; it is the full functional reference for both views. For the installed personal skill, fetch that file from the repository (the relative link applies to the repository skill copy). Maintain the spec alongside scoped behavior changes. Cross-check implemented inputs, formulas, validation, outputs, session/navigation behavior and limits against tests and this skill; resolve discrepancies rather than documenting known contradictions. Preserve the recoverable pre-modeling backup in `baseline/` and original source commit recorded there.
+
 Inspect the current repository before edits; preserve unrelated changes. Stay within the user's requested app scope. Keep the separate Trade calculator and Equity Modeling views usable, with their own session inputs; no invented actual balances. This skill does not authorize unrelated cloud reads or publication beyond the user's request.
 
 ## Calculator invariants
@@ -29,6 +31,6 @@ Exact binomial quantiles are equivalent to the source multiplicative independent
 
 ## Verification and publishing
 
-Run `node test.cjs` for calculator invariants and `node equity-test.cjs` for model checks. Preserve tests against the independently validated n=850 reference quantiles, half-up week counts, ±44 sizing, actual ties, degenerate win probabilities and bounds. Add proportionate tests for changed behavior.
+Run `node test.cjs` for calculator invariants, `node equity-test.cjs` for model checks and `node ui-test.cjs` for rendering/state logic. Preserve tests against the independently validated n=850 reference quantiles, half-up week counts, ±44 sizing, actual ties, degenerate win probabilities and bounds. Add proportionate tests for changed behavior and keep durable evidence in `validation/current.json`, clearly distinguishing in-memory DOM checks from visual/native-window verification.
 
 Check both live views, editable assumptions, chart/table, actual percentile, navigation state, invalid inputs, and compact layout as affected. Do not claim native floating-window verification if only an embedded-browser tab was tested. Prefer one atomic source commit. Keep reference Python downloadable and skill copy in this repo. Publish through existing main/root Pages setup when the user requests a live update; verify terminal deployment success for the exact commit and inspect the live result. Report tests and any remaining browser limitation precisely.

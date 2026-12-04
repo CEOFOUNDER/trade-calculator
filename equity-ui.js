@@ -8,7 +8,7 @@ function money(log){if(!Number.isFinite(log)||log>Math.log(Number.MAX_VALUE)||lo
 function textCell(row,value){const td=document.createElement('td');td.textContent=value;row.append(td);}
 function renderTable(){
  const frag=document.createDocumentFragment();csvRows=[['week','events','lower95','lower80','median','upper80','upper95','actual','midrank_percentile']];
- for(const row of current.rows){const tr=document.createElement('tr'),balance=actuals[row.week],pct=balance===undefined?null:EquityCore.percentile(current.options,row.week,balance);textCell(tr,row.week);textCell(tr,row.trades);row.logs.forEach(log=>textCell(tr,money(log)));textCell(tr,balance===undefined?'—':balance.toLocaleString('en-GB',{maximumFractionDigits:2}));textCell(tr,pct===null?'—':pct.toFixed(2)+'%');frag.append(tr);csvRows.push([row.week,row.trades,...row.logs.map(log=>log>709||log< -744?'Beyond numeric range':Math.exp(log)),balance??'',pct??'']);}
+ for(const row of current.rows){const tr=document.createElement('tr'),balance=actuals[row.week],pct=balance===undefined?null:EquityCore.percentile(current.options,row.week,balance);textCell(tr,row.week);textCell(tr,row.trades);row.logs.forEach(log=>textCell(tr,money(log)));textCell(tr,balance===undefined?'—':balance.toLocaleString('en-GB',{maximumFractionDigits:2}));textCell(tr,pct===null?'—':pct.toFixed(2)+'%');frag.append(tr);csvRows.push([row.week,row.trades,...row.logs.map(log=>log>Math.log(Number.MAX_VALUE)||log<Math.log(Number.MIN_VALUE)?'Beyond numeric range':Math.exp(log)),balance??'',pct??'']);}
  $('rows').replaceChildren(frag);
 }
 const ns='http://www.w3.org/2000/svg';
