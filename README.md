@@ -14,3 +14,16 @@ Do not add spread twice. A stop distance at or inside the current spread is reje
 Compact layout. Floating window uses Document Picture-in-Picture in supported desktop browsers. Keep the opener tab open; closing the floating window returns the calculator and inputs to the tab. Unsupported browsers display instructions.
 
 One HTML file; no dependencies or broker connection. Run node test.cjs. Invalid inputs and ambiguous display rounding clear results. Display decimals do not set exchange tick size; displayed values are rounded. Fees, slippage, gaps and funding are excluded. No orders are submitted.
+
+
+## Equity Modeling view
+
+Open equity.html from the app navigation. Editable starting equity, win probability, projected weeks, recorded events/calendar days, current-equity margin fraction, leverage, position loss move and payoff. Defaults reproduce the confirmed strategy: 500 start, 67% wins, 50% current-equity margin, 10x position, +/-1.1% of position, 1:1. At equity 800, position 4000 gives +/-44, not +/-8.80.
+
+Exact binomial weekly quantiles use the same independent multiplicative model as reference/simulate.py. No Monte Carlo noise or server is needed. Pace is 45/28*7=11.25 events/week, 2.25/weekday. Cumulative half-up endpoints: 11,23,34,45. Default projection is 12 full modeled weeks; horizon is editable. The Python source's 850-event horizon is retained as a validation reference, not a hardcoded app cap or a claim about elapsed historical weeks.
+
+Median and central 80%/95% prediction ranges are pointwise, not whole-path coverage. Actuals begin blank, support midrank percentile comparison for the same week, and persist only in the browser tab session. Chart defaults to first 12 weeks, with longer views and log scale. No costs, cashflows, intermediate rounding or profit guarantee. Inputs and worker work are bounded to 520 weeks and 50,000 events; beyond-numeric-range balances are explicitly labelled.
+
+Run node test.cjs and node equity-test.cjs. The latter checks source n=850 exact quantiles, sizing, weekly pace, percentile ties and bounds. Original Python simulator, its chart template and validation are in reference/. Source workbook is user-owned and not committed. Original pre-extension calculator files are in baseline/, with its source commit recorded there.
+
+Reusable skill: skills/trade-calculator-guardrails/SKILL.md, also installed as $trade-calculator-guardrails in the user's personal Codex skills directory. Native floating-window behavior must be tested in a supported desktop browser; embedded-browser checks alone do not prove OS window movement.

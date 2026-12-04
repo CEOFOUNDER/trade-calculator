@@ -1,0 +1,34 @@
+---
+name: trade-calculator-guardrails
+description: Update and publish Gilles Bonelli's Trade Calculator and Equity Modeling app in CEOFOUNDER/trade-calculator, preserving its spread-aware calculations, position sizing, compact layout and floating window. Use for changes to this app, not general trading advice or unrelated repositories.
+---
+
+# Trade Calculator updates
+
+Source of truth: [CEOFOUNDER/trade-calculator](https://github.com/CEOFOUNDER/trade-calculator). Live: https://ceofounder.github.io/trade-calculator/ . Static client-side GitHub Pages, main branch, repository root. No API keys, AI calls, backend, installs or dependencies are needed.
+
+Inspect the current repository before edits; preserve unrelated changes. Stay within the user's requested app scope. Keep the separate Trade calculator and Equity Modeling views usable, with their own session inputs; no invented actual balances. This skill does not authorize unrelated cloud reads or publication beyond the user's request.
+
+## Calculator invariants
+
+`index.html` contains the original compact calculator. Mid-price M=(bid+ask)/2; risk D=M×entered percentage/100. Long enters at ask, exits at bid: SL=ask−D, TP=ask+D×RRR. Short enters at bid, exits at ask: SL=bid+D, TP=bid−D×RRR. These yield D risk and D×RRR reward AFTER spread, before fees/slippage. Never add/subtract spread again. Reject crossed/nonpositive quotes, invalid percentages, nonpositive levels, stops at/inside spread and ambiguous display rounding. Preserve explicit Long/Short choice and exclusive result panels.
+
+Keep readable compact controls. Floating window uses Document Picture-in-Picture; it moves the existing main element and retains its handlers and values, then returns it on pagehide. Its controls must look up elements through `uiDocument`. Unsupported browsers need honest instructions, not a success message for a new tab. Websites cannot force the floating window's screen position. Navigation lives outside the moved calculator element.
+
+## Equity Modeling invariants
+
+`equity.html`, `equity-core.js`, `equity-worker.js`, `equity-ui.js`, `equity.css`. Preserve this as a separate view, not a replacement calculator.
+
+Default model: start 500; independent 67% wins; each event uses 50% CURRENT equity as margin, 10× that as position, ±1.1% of POSITION at payoff 1:1. Thus equity change is ±5.5%, NOT ±1.1%. Confirmed example: 800 → margin 400 → notional 4000 → P&L ±44 → 844 / 756. Resize each event. No costs, cashflows or intermediate rounding.
+
+Pace: 45 events over 28 elapsed CALENDAR days (including weekends), yielding 11.25 per seven-day week / 2.25 per weekday. No weekend trading assumed. Cumulative event endpoints use floor(week×pace+0.5): 11,23,34,45… Do not use the workbook's rounded 2 events/calendar day. Weeks are modeled intervals, not confirmed observed weekly balances. Editable week horizon; source's historical 850-event cap is a reference, not a fixed app horizon.
+
+Exact binomial quantiles are equivalent to the source multiplicative independent model: log(E)=log(start)+wins×log(1+winReturn)+(events−wins)×log(1−lossReturn). Pointwise central 80% and 95% prediction ranges are NOT whole-path coverage or confidence intervals. Actual percentile uses midrank ties; actuals start blank. Fixed probability/pace and no profit guarantee must remain clear. Preserve input bounds, worker cancellation, 50,000-event cap, log-space arithmetic and explicit beyond-numeric-range labels. Never show Infinity/NaN as valid equity.
+
+`reference/simulate.py`, `reference/chart_template.html`, `reference/README.txt` and `reference/validation.json` retain the original validated Python simulator. It depends on locally available numpy/openpyxl and a user-owned workbook, which is not committed. Do not run its default path if that would write cloud outputs outside approved scope. Use `--source` only with an approved locally available workbook and run a workspace copy for generated outputs. Do not download cloud placeholders or install packages without permission. The original source and derived evidence were supplied from the user's Trading folder; consult repository copies first.
+
+## Verification and publishing
+
+Run `node test.cjs` for calculator invariants and `node equity-test.cjs` for model checks. Preserve tests against the independently validated n=850 reference quantiles, half-up week counts, ±44 sizing, actual ties, degenerate win probabilities and bounds. Add proportionate tests for changed behavior.
+
+Check both live views, editable assumptions, chart/table, actual percentile, navigation state, invalid inputs, and compact layout as affected. Do not claim native floating-window verification if only an embedded-browser tab was tested. Prefer one atomic source commit. Keep reference Python downloadable and skill copy in this repo. Publish through existing main/root Pages setup when the user requests a live update; verify terminal deployment success for the exact commit and inspect the live result. Report tests and any remaining browser limitation precisely.

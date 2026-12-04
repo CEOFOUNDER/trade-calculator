@@ -1,0 +1,38 @@
+{
+  "source_sha256": "fe31aeabb6f3437da60e679a32323d39af7569bcda7e385844aa8cadae3d6df5",
+  "paths": 100000,
+  "seed": 20261204,
+  "closed_form_check": true,
+  "confirmed_example": {
+    "equity": 800,
+    "margin": 400,
+    "position": 4000,
+    "pnl": 44,
+    "win_balance": 844,
+    "loss_balance": 756
+  },
+  "weekly_first_endpoints": [
+    0,
+    11,
+    23,
+    34,
+    45
+  ],
+  "weekday_count": 20,
+  "risk_rule": "50% of current equity as margin, 10x position, +/-1.1% of position",
+  "terminal_exact_quantiles": [
+    54300039.64361552,
+    163307698.34144527,
+    1185163800.9715395,
+    7704233683.473413,
+    20754644906.24866
+  ],
+  "terminal_simulated_quantiles": [
+    60620679.17883429,
+    163307698.34140104,
+    1185163800.9712071,
+    7704233683.471262,
+    20754644906.242867
+  ],
+  "empirical_whole_horizon_95_band_coverage": 0.65364
+}

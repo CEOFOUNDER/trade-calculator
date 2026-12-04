@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade calculator</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#e8eff9;background:#101827;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:32px 18px}main{max-width:820px;margin:auto}h1{font-size:2rem;margin-bottom:8px}p{color:#afbdd1;line-height:1.6}.panel,article{background:#192538;border:1px solid #31415a;border-radius:16px;padding:24px;margin-top:20px}.inputs,.cards,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{display:block;font-size:1rem;color:#cbd7e8}input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #51647e;border-radius:8px;font:inherit;background:#101827;color:#fff}input:focus{outline:2px solid #68b5ff}h2{margin-top:0;font-size:1.25rem}dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #31415a}dt{color:#afbdd1}dd{margin:0;font-variant-numeric:tabular-nums;font-weight:650}.long{border-top:3px solid #58d6b0}.short{border-top:3px solid #89acff}.tp{color:#58d6b0}.sl{color:#ffaaa4}#message{color:#ffd28a}small{display:block;color:#afbdd1;font-size:.9rem;line-height:1.6}.metrics{margin-top:20px}.metric strong{display:block;font-size:1.3rem;margin-top:6px}details{margin-top:24px;line-height:1.7}summary{cursor:pointer}button{padding:10px 15px;margin-top:18px;border:1px solid #51647e;border-radius:8px;background:#253650;color:white;font:inherit;cursor:pointer}@media(max-width:580px){.inputs,.cards{grid-template-columns:1fr}.panel,article{padding:18px}body{padding:20px 14px}}
+</style>
+<main>
+<header><h1>Trade calculator</h1><button id="detach" type="button">Floating window</button></header><p id="windowMessage" role="status" aria-live="polite"></p>
+<section class="panel" aria-label="Quotes and strategy">
+<div class="inputs">
+<label>Security (optional)<input id="security" placeholder="e.g. AAPL, EUR/USD, Gold" maxlength="80"></label>
+<label>Price decimal places<input id="decimals" type="number" min="0" max="10" step="1" value="4"></label>
+<label>SELL / bid<input id="bid" type="number" step="any" min="0" value="105.51" inputmode="decimal"></label>
+<label>BUY / ask<input id="ask" type="number" step="any" min="0" value="106.32" inputmode="decimal"></label>
+<label>Risk distance (%)<input id="move" type="number" step="any" min="0" value="1" inputmode="decimal" aria-describedby="basis"></label>
+<label>Reward / risk (RRR)<input id="rrr" type="number" step="any" min="0" value="1" inputmode="decimal" aria-describedby="basis"></label>
+</div>
+<p id="basis"><small>Distance = % of mid-price. SL/TP include spread. RRR 1 = 1:1.</small></p>
+<div class="metrics"><div class="metric">Midpoint<strong id="mid">—</strong></div><div class="metric">Spread / midpoint<strong id="spread">—</strong></div></div>
+<p id="message" role="status" aria-live="polite"></p>
+</section>
+<section class="panel direction" aria-label="Trade direction"><div role="tablist" aria-label="Long or short"><button id="longTab" type="button" role="tab" aria-selected="false" aria-controls="longPanel">LONG · Buy</button> <button id="shortTab" type="button" role="tab" aria-selected="false" aria-controls="shortPanel">SHORT · Sell</button></div><p id="directionPrompt">Choose Long or Short.</p></section>
+<style>[hidden]{display:none!important}.cards{display:block}button[aria-selected="true"]{background:#e8eff9;color:#101827;border:2px solid #68b5ff;font-weight:700}button:focus-visible{outline:3px solid #68b5ff;outline-offset:3px}</style>
+<div class="cards" aria-live="polite">
+<article id="longPanel" class="long" role="tabpanel" aria-labelledby="longTab" hidden><h2>LONG · Buy to open</h2><dl><div><dt>Entry (ask)</dt><dd id="longEntry">—</dd></div><div><dt>Stop loss (bid)</dt><dd class="sl" id="longSL">—</dd></div><div><dt>Take profit (bid)</dt><dd class="tp" id="longTP">—</dd></div></dl><small>Close by selling at the bid.</small></article>
+<article id="shortPanel" class="short" role="tabpanel" aria-labelledby="shortTab" hidden><h2>SHORT · Sell to open</h2><dl><div><dt>Entry (bid)</dt><dd id="shortEntry">—</dd></div><div><dt>Stop loss (ask)</dt><dd class="sl" id="shortSL">—</dd></div><div><dt>Take profit (ask)</dt><dd class="tp" id="shortTP">—</dd></div></dl><small>Close by buying at the ask.</small></article>
+</div>
+<p id="netRatio" aria-live="polite"></p>
+<details><summary>How the calculation works</summary><p>Mid-price = (bid + ask) / 2. Spread = ask − bid. Base price move D = mid-price × your entered percentage / 100, of planned loss after spread, before fees and slippage.</p><p>Long enters at ask: SL (bid) = entry ask − D; TP (bid) = entry ask + D × RRR. Short enters at bid: SL (ask) = entry bid + D; TP (ask) = entry bid − D × RRR.</p><p>For either direction, planned price risk per unit = D and planned reward per unit = D × RRR after spread. Entry and closing quotes already account for spread; do not add it twice. Stops at or inside the current spread are rejected.</p><p>Example: 105.51 / 106.32 gives mid-price 105.915 and base move 1.05915. At risk distance 1% and RRR 1: long SL 105.26085 / TP 107.37915; short SL 106.56915 / TP 104.45085. Planned risk and reward are both 1.05915 per unit after spread.</p></details>
+<details><summary>Execution notes</summary><p>Calculator only; no orders are sent. Assumes positive prices and bid/ask execution. Match your broker’s trigger rules and tick size before entering orders. Display rounding, slippage, fees, funding and changing spreads can affect actual results. Shorting availability depends on the instrument and broker.</p></details>
+</main>
+<style>
+body{padding:10px}main{max-width:440px}header{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:1.15rem;margin:0}header button{font-size:.875rem;padding:6px 8px;margin:0}.panel,article{padding:10px;margin-top:8px;border-radius:10px}.inputs{grid-template-columns:1fr 1fr;gap:8px 10px}label{font-size:.875rem}input{margin-top:4px;padding:6px 8px;font-size:1rem;min-width:0;height:34px}.metrics{gap:10px;margin-top:6px;font-size:.875rem}.metric strong{font-size:1rem;margin-top:2px}p{margin:5px 0;line-height:1.35}small{font-size:.875rem;line-height:1.35}#basis{margin-top:7px}#message:empty,#windowMessage:empty,#netRatio:empty{display:none}.direction{padding:6px 10px}.direction [role=tablist]{display:flex;gap:8px}.direction button{flex:1;padding:6px;margin:0}#directionPrompt{font-size:.875rem}article h2{font-size:1rem;margin:0 0 2px}dl div{padding:5px 0}article small{margin-top:5px}details{margin-top:7px;font-size:.875rem;line-height:1.4}#netRatio{font-size:.875rem}button[aria-selected=true]{border-width:1px}#windowMessage{font-size:.875rem;color:#ffd28a}@media(max-width:330px){header{flex-wrap:wrap}.inputs{gap:6px}body{padding:6px}}@media(max-height:550px){article small{display:none}}
+</style>
+<style>
+.panel,article{padding:8px}.inputs{gap:6px 10px}input{height:28px;margin-top:2px;padding:3px 7px}label{line-height:1.2}.metrics{margin-top:5px}.direction{padding:6px 8px}.direction button{padding:5px}#directionPrompt{margin:4px 0}article dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}article dl div{display:flex;flex-direction:column;gap:4px;padding:5px 0;border:0}article dt{font-size:.875rem;line-height:1.2}article dd{font-size:1rem;overflow-wrap:anywhere}article small{display:none}#netRatio{line-height:1.25}details{margin-top:5px}
+</style>
+<script>
+'use strict';
+let uiDocument=document;
+let floatingWindow=null;
+function calculate(bid,ask,rrr,movePct=1){
+ if(!Number.isFinite(movePct)||movePct<=0)throw Error('Enter a positive base price move percentage.');
+ if(![bid,ask,rrr].every(Number.isFinite)||bid<=0||ask<=0||rrr<=0)throw Error('Enter positive numbers for both quotes and the reward-to-risk ratio.');
+ if(ask<bid)throw Error('BUY / ask must be greater than or equal to SELL / bid.');
+ const mid=bid+(ask-bid)/2,spread=ask-bid,base=mid*movePct/100,reward=base*rrr;
+ if(base<=spread)throw Error('The stop distance is at or inside the current spread. Increase the risk distance or check the quotes.');
+ const result={mid,spread,spreadPct:spread/mid*100,netRRR:rrr,longEntry:ask,shortEntry:bid,longSL:ask-base,longTP:ask+reward,shortSL:bid+base,shortTP:bid-reward};
+ if(!Object.values(result).every(Number.isFinite)||result.longSL<=0||result.shortTP<=0)throw Error('These inputs produce invalid price levels. Check quotes and RRR.');
+ return result;
+}
+const ids=['longEntry','longSL','longTP','shortEntry','shortSL','shortTP'];
+let selectedDirection=null;
+function chooseDirection(direction){
+ selectedDirection=direction;
+ ['long','short'].forEach(side=>{uiDocument.getElementById(side+'Tab').setAttribute('aria-selected',String(side===direction));uiDocument.getElementById(side+'Panel').hidden=side!==direction;});
+ uiDocument.getElementById('directionPrompt').textContent=direction==='long'?'Selected: LONG — buy to open, sell to close.':'Selected: SHORT — sell to open, buy to close.';
+ update();
+}
+function update(){
+ const get=id=>uiDocument.getElementById(id),message=get('message');
+ try{
+  const decimalText=get('decimals').value,decimals=Number(decimalText);
+  if(decimalText.trim()===''||!Number.isInteger(decimals)||decimals<0||decimals>10)throw Error('Choose 0 to 10 decimal places.');
+  const bid=Number(get('bid').value),ask=Number(get('ask').value),rrr=Number(get('rrr').value);
+  if(!Number.isFinite(rrr)||rrr<=0)throw Error('Enter a positive reward-to-risk ratio.');
+  const r=calculate(bid,ask,rrr,Number(get('move').value));
+  const fmt=v=>v.toFixed(decimals);
+  get('mid').textContent=fmt(r.mid);get('spread').textContent=fmt(r.spread)+' / '+r.spreadPct.toFixed(3)+'%';
+  if(selectedDirection){const side=selectedDirection;const entry=Number(fmt(r[side+'Entry'])),stop=Number(fmt(r[side+'SL'])),target=Number(fmt(r[side+'TP']));if(stop<=0||target<=0||(side==='long'?!(stop<entry&&entry<target):!(target<entry&&entry<stop)))throw Error('Display rounding hides the order distances. Increase price decimal places.');}
+  ids.forEach(id=>get(id).textContent=fmt(r[id]));
+  get('netRatio').textContent=selectedDirection?'Reward-to-risk after spread: '+r.netRRR.toFixed(3)+':1 (before fees and slippage).':'';
+  message.textContent='';
+ }catch(e){get('mid').textContent='—';get('spread').textContent='—';get('netRatio').textContent='';ids.forEach(id=>get(id).textContent='—');message.textContent=e.message;}
+}
+document.querySelectorAll('input').forEach(input=>input.addEventListener('input',update));update();
+['long','short'].forEach(side=>uiDocument.getElementById(side+'Tab').addEventListener('click',()=>chooseDirection(side)));
+async function openCompactWindow(){
+ if(floatingWindow&&!floatingWindow.closed){floatingWindow.close();return;}
+ const message=uiDocument.getElementById('windowMessage');
+ if(!window.documentPictureInPicture?.requestWindow){message.textContent='This browser cannot create a floating window. Open this page in desktop Chrome or Edge, then click Floating window. In-app browsers may only support tabs.';return;}
+ try{
+  const pip=await window.documentPictureInPicture.requestWindow({width:460,height:560});
+  const main=document.querySelector('main');
+  document.querySelectorAll('style').forEach(style=>pip.document.head.append(style.cloneNode(true)));
+  pip.document.title='Trade calculator';
+  const placeholder=document.createElement('p');
+  placeholder.textContent='The calculator is in a floating window. Drag its title bar to move it. Close that window to return the calculator here. Keep this tab open.';
+  document.body.append(placeholder);
+  pip.document.body.append(main);uiDocument=pip.document;floatingWindow=pip;
+  uiDocument.getElementById('detach').textContent='Return to tab';message.textContent='Drag this window by its title bar. Close it to return to the tab.';
+  pip.addEventListener('pagehide',()=>{document.body.prepend(main);uiDocument=document;floatingWindow=null;placeholder.remove();uiDocument.getElementById('detach').textContent='Floating window';message.textContent='';},{once:true});
+ }catch(error){message.textContent='Could not open a floating window. Use desktop Chrome or Edge and click the button again. '+(error?.message||'');}
+}
+uiDocument.getElementById('detach').addEventListener('click',openCompactWindow);
+if(typeof window!=='undefined'&&window.location.hash){
+ try{const state=JSON.parse(decodeURIComponent(window.location.hash.slice(1)));['security','decimals','bid','ask','move','rrr'].forEach(id=>{if(typeof state.values?.[id]==='string')uiDocument.getElementById(id).value=state.values[id];});if(['long','short'].includes(state.direction))chooseDirection(state.direction);else update();window.history.replaceState(null,'',window.location.pathname+window.location.search);}catch{uiDocument.getElementById('windowMessage').textContent='Could not restore the previous inputs. Enter fresh quotes.';}
+}
+</script>
+</html>

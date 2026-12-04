@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equity Modeling · Trade calculator</title>
+<link rel="stylesheet" href="equity.css">
+<main>
+<nav aria-label="App views"><a href="index.html">Trade calculator</a><a href="equity.html" aria-current="page">Equity Modeling</a></nav>
+<header><h1>Equity Modeling</h1><p>Explore weekly equity ranges from your strategy and position sizing.</p></header>
+<form id="assumptions" class="panel">
+<div class="inputs">
+<label>Starting equity<input id="start" type="number" step="any" value="500" required></label>
+<label>Win probability (%)<input id="p" type="number" step="any" value="67" required></label>
+<label>Projected weeks<input id="weeks" type="number" value="12" required></label>
+<label>Recorded trade events<input id="events" type="number" step="any" value="45" required></label>
+<label>Elapsed calendar days<input id="days" type="number" step="any" value="28" required></label>
+<label>Margin (% of current equity)<input id="margin" type="number" step="any" value="50" required></label>
+<label>Position leverage (multiple)<input id="leverage" type="number" step="any" value="10" required></label>
+<label>Loss move (% of position)<input id="positionMove" type="number" step="any" value="1.1" required></label>
+<label>Win / loss payoff ratio<input id="payoff" type="number" step="any" value="1" required></label>
+</div><button type="submit" id="generate">Regenerate projection</button>
+<p id="sizing"></p><p id="pace"></p><p id="modelStatus" role="status" aria-live="polite"></p>
+</form>
+<section id="projection" hidden>
+<div class="panel">
+<div class="toolbar"><label>Chart horizon<select id="view"><option value="12">First 12 weeks</option><option value="26">First 26 weeks</option><option value="all">All modeled weeks</option></select></label><label>Scale<select id="scale"><option value="linear">Linear</option><option value="log">Logarithmic</option></select></label></div>
+<p class="legend"><span class="median">Median</span> · <span class="band80">Central 80%</span> · <span class="band95">Central 95%</span> · <span class="actual">Actual balance</span></p>
+<svg id="chart" viewBox="0 0 860 360" role="img" aria-label="Weekly equity median, central 80 and 95 percent prediction bands, and entered actuals"></svg>
+<p id="chartStatus" role="status"></p><p class="note">Ranges apply to each week separately. They do not give 80% or 95% coverage of the whole path. Hover a line or actual point for values; the table provides every week.</p>
+</div>
+<form id="actualForm" class="panel"><h2>Compare an actual balance</h2><div class="inputs"><label>Modeled week<input id="actualWeek" type="number" min="0" value="1" required></label><label>Actual equity balance<input id="actualBalance" type="number" step="any" min="0" placeholder="Enter your balance" required></label></div><button type="submit">Compare / add to chart</button> <button type="button" id="clearActuals">Clear entered actuals</button><p id="actualStatus" role="status" aria-live="polite"></p><p class="note">Week 0 is your starting balance. No actual balances have been assumed. Comparisons use the same projected event count and sizing, with no deposits or withdrawals. Actual entries are saved only in this browser tab’s session.</p></form>
+<section class="panel"><h2>Week-by-week equity ranges</h2><button type="button" id="download">Download table CSV</button><div class="tableWrap"><table><caption>Pointwise prediction ranges, in the same units as starting equity</caption><thead><tr><th>Week</th><th>Events</th><th>95% lower</th><th>80% lower</th><th>Median</th><th>80% upper</th><th>95% upper</th><th>Actual</th><th>Percentile</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</section>
+<details class="panel"><summary>Assumptions and method</summary><p>Each independent event uses the chosen win probability. Margin and position size reset from current equity at every event. P&amp;L is a percentage of the position, not a direct percentage of equity. Defaults: 800 equity → 400 margin → 4,000 position → +44 or −44 P&amp;L → 844 or 756 equity.</p><p>45 events over 28 elapsed calendar days gives 11.25 events per seven-day week (2.25 per weekday, assuming five trading days per week). No weekend trades are added. Week endpoints round cumulative events to nearest integer, with halves rounded up: 11, 23, 34, 45… Weeks are modeled elapsed intervals, not claimed historical weekly balances.</p><p>Exact binomial win-count quantiles generate the median and central 80%/95% ranges. Balances compound in log space; displayed values are rounded for readability only. The actual-balance percentile uses midrank for ties in this discrete distribution. Changing assumptions recalculates entered actual percentiles.</p><p>Fixed probability, pace, sizing and independent outcomes are assumptions, not a verified future win rate or a profit guarantee. No costs, cash flows, position rounding or taxes are modeled. All calculations stay in your browser; no AI API or server is used.</p><p><a href="reference/simulate.py" download>Original Python simulator</a> · <a href="reference/README.txt">Source model notes</a> · <a href="reference/validation.json">Original validation</a></p></details>
+</main><script src="equity-core.js"></script><script src="equity-ui.js"></script></html>
