@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-04T19:48:23.294Z",
+  "testedSourceCommit": "0f7f7f63f32fa3777923124574b6b78023ea414f",
+  "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
+  "browser": "Native desktop Chrome, Windows",
+  "checks": {
+    "week10LinearCurrencySummaryMatchesTable": true,
+    "week4LogCurrencySummaryMatchesTable": true,
+    "rangeVisibleWithActualInputBlank": true,
+    "selectedWeekUpdatesImmediately": true,
+    "unrelatedWeekPercentileClears": true,
+    "recordedActualPreserved": true,
+    "assumptionsEditHidesStaleProjection": true,
+    "regenerationPreservesComparisonWeek": true,
+    "modeled52WeeksDisplay12Endpoint": true,
+    "modeled52WeeksDisplay26Endpoint": true,
+    "modeled52WeeksDisplayAll52Endpoint": true,
+    "pathsAndBothAxesVisuallyChanged": true,
+    "restoredOriginal12WeeksLinearAndUSD": true,
+    "calculatorSourceUnchanged": true
+  },
+  "week10": {
+    "events": 113,
+    "median": 3606.8979196593273,
+    "central80": [
+      1668.7423718580403,
+      6983.252702124871
+    ],
+    "central95": [
+      1199.2986369722826,
+      9716.720521627049
+    ]
+  },
+  "screenshots": [
+    "screenshots/ranges-week10.jpg",
+    "screenshots/ranges-week4.jpg",
+    "screenshots/horizon26.jpg",
+    "screenshots/horizon52.jpg"
+  ],
+  "notes": "Screenshots crop to model-generated ranges or horizon controls, excluding personal Chrome tabs and recorded actual balances. External voice overlay was present; full charts and their distinct x/y extents were inspected directly. Existing actual entries were retained; none were added or removed in this pass. Display currency changes are labels only."
+}

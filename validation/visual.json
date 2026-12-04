@@ -44,5 +44,6 @@
     "Log axis formerly used powers of ten; both scales now show actual monetary amounts and currency/unit, verified in rendered Chrome.",
     "Hard refresh showed a cached older chart script during deployment; release query parameters were added to prevent mixing new HTML with old modeling assets. This final cache-metadata change does not change the tested formulas or monetary formatting."
   ],
-  "limits": "Initial floating position is browser-controlled. Title-bar drag was exercised, but absolute screen coordinates are not recorded. CSV generation is covered by implementation/source review; this pass did not save a browser download to the user's Downloads folder."
+  "limits": "Initial floating position is browser-controlled. Title-bar drag was exercised, but absolute screen coordinates are not recorded. CSV generation is covered by implementation/source review; this pass did not save a browser download to the user's Downloads folder.",
+  "focusedUpdateEvidence": "comparison-ranges.json"
 }
