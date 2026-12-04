@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "90ffcafba32551c4e41a95b41fc47bb3aaf04c41",
+  "change": "Equivalent event-count date references share one median/80/95 range block while retaining each role/date and target expected-count rounding.",
+  "checks": {
+    "allSuitesPassed": true,
+    "spreadCases": 108,
+    "calculatorUnchanged": true,
+    "sameDate": true,
+    "differentDatesSameCount": true,
+    "differentCounts": true,
+    "targetZero": true,
+    "currency": true,
+    "regeneration": true,
+    "dayTransition": true,
+    "invalidStaleOutput": true
+  },
+  "visual": {
+    "verified": false,
+    "blocker": "Automatic approval review rejected screenshot because active Chrome tab displayed unrelated private LinkedIn content. Await user bringing Equity Modeling tab to front; no workaround attempted."
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-04T20:55:42.829Z",
+  "checkedAt": "2026-12-04T21:09:28.051Z",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
-  "verifiedAppSourceCommit": "b1f4cc90bb932a49b5bb03686cad10bb9ae62778",
+  "verifiedAppSourceCommit": "90ffcafba32551c4e41a95b41fc47bb3aaf04c41",
   "httpAndSourceChecks": [
     {
       "path": "index.html",
@@ -14,7 +14,7 @@
       "path": "equity.html",
       "url": "https://ceofounder.github.io/trade-calculator/equity.html",
       "status": 200,
-      "sha256": "4eef5e515ddbc0516e498bee1f8296878a05f75c33a76c0a551bb537f87e4a01",
+      "sha256": "ccb40b70b2be22f6e2f6add3f3df73d74d51ea8a86cb0218d2f25dcb6ca22878",
       "matchesCommittedSource": true
     },
     {
@@ -28,14 +28,14 @@
       "path": "equity-worker.js",
       "url": "https://ceofounder.github.io/trade-calculator/equity-worker.js",
       "status": 200,
-      "sha256": "9756c5bbdb87bf5edf4ad7fa60a5da69384dee5b495496f9bb75d354822515c6",
+      "sha256": "319c933b8a810d9437a01a60ee18fbd8fdcdeb9cfbd5815267ea69d2e67b2760",
       "matchesCommittedSource": true
     },
     {
       "path": "equity-ui.js",
       "url": "https://ceofounder.github.io/trade-calculator/equity-ui.js",
       "status": 200,
-      "sha256": "ccfb908267f7ec8491e61f0005b45e29e2f05e6bcf34735f95242c0adbf8f32c",
+      "sha256": "b02ecb413731d7359689e650c74f47af7d286a7f3224f86a6f81946104763e3e",
       "matchesCommittedSource": true
     },
     {
