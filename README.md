@@ -30,4 +30,6 @@ Reusable skill: skills/trade-calculator-guardrails/SKILL.md, also installed as $
 
 Full maintained functional reference for both tools: [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md). Current durable validation evidence: [validation/current.json](validation/current.json). Run `node ui-test.cjs` for chart/table/actuals and navigation/session logic checks; these are not visual browser tests.
 
-Run `node verify.cjs` for the complete local check/evidence bundle. [Live HTTP/source verification](validation/live-http.json) records exact runtime asset hashes and HTTP 200 responses. Recheck after deployment with `node live-verify.cjs <app-source-commit>`. Native visual testing was blocked by Computer Use's browser-URL safety check; this limitation is recorded rather than being represented as a passing screenshot test.
+Run `node verify.cjs` for the complete local check/evidence bundle. [Live HTTP/source verification](validation/live-http.json) records exact runtime asset hashes and HTTP 200 responses. Recheck after deployment with `node live-verify.cjs <app-source-commit>`. Native visual testing initially required the user to open the app in Chrome. The resumed visual pass and screenshots are recorded in validation/visual.json.
+
+The chart y-axis shows Equity (GBP/USD/EUR/account units) and readable monetary tick labels on both linear and logarithmic scales. Currency selection changes display only, with no FX conversion. Floating-window close restores the calculator to its original position relative to navigation.

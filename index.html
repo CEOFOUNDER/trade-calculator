@@ -85,6 +85,7 @@ async function openCompactWindow(){
  try{
   const pip=await window.documentPictureInPicture.requestWindow({width:460,height:560});
   const main=document.querySelector('main');
+  const home=document.createComment('calculator-home');main.before(home);
   document.querySelectorAll('style').forEach(style=>pip.document.head.append(style.cloneNode(true)));
   pip.document.title='Trade calculator';
   const placeholder=document.createElement('p');
@@ -92,7 +93,7 @@ async function openCompactWindow(){
   document.body.append(placeholder);
   pip.document.body.append(main);uiDocument=pip.document;floatingWindow=pip;
   uiDocument.getElementById('detach').textContent='Return to tab';message.textContent='Drag this window by its title bar. Close it to return to the tab.';
-  pip.addEventListener('pagehide',()=>{document.body.prepend(main);uiDocument=document;floatingWindow=null;placeholder.remove();uiDocument.getElementById('detach').textContent='Floating window';message.textContent='';},{once:true});
+  pip.addEventListener('pagehide',()=>{home.replaceWith(main);uiDocument=document;floatingWindow=null;placeholder.remove();uiDocument.getElementById('detach').textContent='Floating window';message.textContent='';},{once:true});
  }catch(error){message.textContent='Could not open a floating window. Use desktop Chrome or Edge and click the button again. '+(error?.message||'');}
 }
 uiDocument.getElementById('detach').addEventListener('click',openCompactWindow);

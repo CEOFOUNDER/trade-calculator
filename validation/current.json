@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T19:12:55.500Z",
+  "checkedAt": "2026-12-04T19:23:26.029Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -15,12 +15,13 @@
     },
     "ui-test.cjs": {
       "passed": true,
-      "output": "PASS: UI worker completion; 13/27 table rows; empty actuals; actual percentile/overlay; finite SVG coordinates; linear/log zero handling; changed-assumption invalidation; horizon edits; session state; trade navigation values and direction. Rendering logic tested without visual browser verification.",
+      "output": "PASS: UI worker completion; 13/27 table rows; empty actuals; actual percentile/overlay; finite SVG coordinates; linear/log zero handling; changed-assumption invalidation; horizon edits; session state; trade navigation values and direction. Rendering logic tested without visual browser verification.\nPASS: monetary linear/log axis labels and currency; floating close retains original navigation order and state.",
       "error": ""
     }
   },
   "calculator": {
-    "originalScriptUnchanged": true,
+    "originalCalculationScriptUnchanged": true,
+    "floatingRestoreFix": "Restore main to an original-position marker so navigation stays above it.",
     "spreadAdjustedCases": 108,
     "baselineCommit": "a9d0234140e1fb81ad979b82070d598c1be4714f"
   },
@@ -60,14 +61,14 @@
     "standardQuickValidator": "Not run successfully: bundled Python lacks PyYAML; no package was installed. Frontmatter/name/spec linkage checked directly."
   },
   "sourceSha256": {
-    "index.html": "fbcfc58f2ae6c1ffb2e440f2960f618a2d3da3ff1a495068ca0062c001bdcccd",
-    "equity.html": "5bf40fd23d24b069cd5b74e80314ef757eba38f081c664bfd56e24aac692a727",
+    "index.html": "e264c52eb2ad5587315be5b1ce00c66721282ae64a4a12dc3804c007213a2c25",
+    "equity.html": "d49b6a5dea7330779b6ff439f057927a8829069d777939323c4707679c0ab804",
     "equity-core.js": "aae7846b1ac90e4cd1827cdaf3f80507ac271ea005479dc1e1b15628aebb1a83",
     "equity-worker.js": "a39ca3582b74cc0999e6ca87d63b98e6b427351de4ec80097abb8aa5fd33d723",
-    "equity-ui.js": "06d831a54139f19819f1df5d03e41db6634ad71b487c5d73d8beb8e5b9d9815c",
+    "equity-ui.js": "7efd20d0be3bc56469bf6ccf15c07f9aacca4922f487038ee5368939a9fc3b9d",
     "equity.css": "893efb1024304ce5717b655bc4af7484c2368f39d015411dc6a625081d8a01cb",
-    "FUNCTIONAL_SPEC.md": "c73b88c63ab75493391d57d71c6042638625f00886e22f69cc6ba26f82273f60",
-    "skills/trade-calculator-guardrails/SKILL.md": "583002bb41c53209a57aa9c0601661c18d933c3a4ed3c0fbc976678395e7bb27",
+    "FUNCTIONAL_SPEC.md": "e5a4611065c2676d6884178aec1d5cdff05fa45763eba79e7777bf3fd0804cc3",
+    "skills/trade-calculator-guardrails/SKILL.md": "7b93b3b9c1fcbb464081424745ec91328c049a28139f76a311c4ef0b0f8e8571",
     "reference/simulate.py": "60cd78bfee9cb930742ce03ffefe5f66087918077d8865827a9f1188a12ec3f7",
     "reference/chart_template.html": "35fb52fffe8b820bea6820b2d0dd6b10fa32fb389e566a6412b06f4015f8c360",
     "reference/README.txt": "5393e5aa55b26b314bcaa8e50769dd0b4ae6056abe97653fa53a2a72855db541",
@@ -75,6 +76,6 @@
   },
   "browserVisualVerification": {
     "passed": false,
-    "reason": "In-app browser unavailable. Windows Computer Use stopped because it could not identify the browser URL reliably. No bypass attempted. In-memory DOM/SVG tests do not establish visual appearance or native floating-window behavior."
+    "reason": "Visual evidence is recorded separately after native desktop Chrome verification."
   }
 }
