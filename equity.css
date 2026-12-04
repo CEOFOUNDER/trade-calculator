@@ -7,3 +7,5 @@
 #observedRange{white-space:pre-line;color:#ffda94;font-variant-numeric:tabular-nums;line-height:1.7}
 
 #datedRange,#datedStatus{white-space:pre-line;color:#ffda94;line-height:1.7;font-variant-numeric:tabular-nums}.datePoint{color:#a6f5e0}
+
+.keyDates{border:1px solid #51647e;border-radius:8px;padding:14px;margin:0 0 20px}.keyDates legend{font-size:1.25rem;font-weight:700}.dateSteps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}.dateSteps h2{font-size:1.05rem}.dateSteps label+label{margin-top:12px}@media(max-width:550px){.dateSteps{grid-template-columns:1fr}}

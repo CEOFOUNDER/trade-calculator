@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T20:26:12.318Z",
+  "checkedAt": "2026-12-04T20:47:30.487Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -10,7 +10,7 @@
     },
     "equity-test.cjs": {
       "passed": true,
-      "output": "PASS: confirmed ±44 sizing, half-up weekly pace, binomial PMF, validated n=850 reference quantiles, tied actual percentiles, 0/100% wins, invalid inputs and bounded 520-week log-space calculation.\nPASS: linked dates, 45 observed / 61 target events, leap/DST calendar arithmetic, bounds, weekly dates, independent target quantiles.\nPASS: arbitrary balances, event counts and year/leap/DST date pairs; independent target/weekly sizing and dates.\nPASS: arbitrary comparison dates, exact observation count, non-week endpoints, independent horizon, unrounded boundary membership and midrank percentile.",
+      "output": "PASS: confirmed ±44 sizing, half-up weekly pace, binomial PMF, validated n=850 reference quantiles, tied actual percentiles, 0/100% wins, invalid inputs and bounded 520-week log-space calculation.\nPASS: linked dates, 45 observed / 61 target events, leap/DST calendar arithmetic, bounds, weekly dates, independent target quantiles.\nPASS: arbitrary balances, event counts and year/leap/DST date pairs; independent target/weekly sizing and dates.\nPASS: arbitrary comparison dates, exact observation count, non-week endpoints, independent horizon, unrounded boundary membership and midrank percentile.\nPASS: Today-based target across changed dates; calibration/as-of/count remain fixed; future recorded anchor rejected.",
       "error": ""
     },
     "ui-test.cjs": {
@@ -62,13 +62,13 @@
   },
   "sourceSha256": {
     "index.html": "e264c52eb2ad5587315be5b1ce00c66721282ae64a4a12dc3804c007213a2c25",
-    "equity.html": "c4f07cd572e09d8bc3fd3b94132a8f3fc540822ff0fbe7c334522d99600b7d96",
-    "equity-core.js": "9a96b9dab4fb945ca907fbb2b2148c54d6839b0422562e06bda53854da781b59",
-    "equity-worker.js": "0f44703783a38f2f9d69e2aaa54dacad015fd6383dbb8ee6debb388791e8b588",
-    "equity-ui.js": "f9b587855183d62d58070f7b6bebe0c2a70ad93562c291350f9bde4533ed64f1",
-    "equity.css": "26d29d490292de10ffaf83e3d734ce63ad65992ff40bd1db3f92e2fe2c6977e3",
-    "FUNCTIONAL_SPEC.md": "fa46c098d38e5ad45dc3ad1cabd602e9bb4bbbb392e91858245e15b6a62e6077",
-    "skills/trade-calculator-guardrails/SKILL.md": "88cb45d74f72eabc87d17ad96b6ce0a02844278ea7f09105987af8f5551a089c",
+    "equity.html": "39ce0a1f44ab1293fc846b7447dff997a41d4970d87a4b161c30b20415605e6d",
+    "equity-core.js": "629a98d8c7461c4aaef8f01fd512efe9be315e216ce6d0452a94445763ac570f",
+    "equity-worker.js": "d2603b0f3f6f558c6dd72be401b7c205cb11e437037bfdb5877fd007c0df7499",
+    "equity-ui.js": "0e7d0d5853a9f97e3d07fc195df896c405cd429e4cb6c1913fedd3da279f5a97",
+    "equity.css": "66e1890c6231253ffab2ff6f863c2e8047a3ad5eec487e20f02c65a379918e0b",
+    "FUNCTIONAL_SPEC.md": "5063307b54778182464ef471dc47e7801ee86f38579210f3f65bad8d70a6c165",
+    "skills/trade-calculator-guardrails/SKILL.md": "a726a534e041b620cec63a3fba3c4c38df11801f6d9e640e71af421f8fc4d06b",
     "reference/simulate.py": "60cd78bfee9cb930742ce03ffefe5f66087918077d8865827a9f1188a12ec3f7",
     "reference/chart_template.html": "35fb52fffe8b820bea6820b2d0dd6b10fa32fb389e566a6412b06f4015f8c360",
     "reference/README.txt": "5393e5aa55b26b314bcaa8e50769dd0b4ae6056abe97653fa53a2a72855db541",
