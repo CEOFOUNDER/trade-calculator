@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T20:47:30.487Z",
+  "checkedAt": "2026-12-04T20:50:24.064Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -62,10 +62,10 @@
   },
   "sourceSha256": {
     "index.html": "e264c52eb2ad5587315be5b1ce00c66721282ae64a4a12dc3804c007213a2c25",
-    "equity.html": "39ce0a1f44ab1293fc846b7447dff997a41d4970d87a4b161c30b20415605e6d",
+    "equity.html": "7687496cf2af58fb8a6de44ba9f521e0a1ee8763659511eea75901af9c38004c",
     "equity-core.js": "629a98d8c7461c4aaef8f01fd512efe9be315e216ce6d0452a94445763ac570f",
-    "equity-worker.js": "d2603b0f3f6f558c6dd72be401b7c205cb11e437037bfdb5877fd007c0df7499",
-    "equity-ui.js": "0e7d0d5853a9f97e3d07fc195df896c405cd429e4cb6c1913fedd3da279f5a97",
+    "equity-worker.js": "e46cb930047171c986772dce0cfba3b2e8bd5d10973fa635a95867bec8c68972",
+    "equity-ui.js": "26b54bd1ff5bb3049480824ce1e74a6adeeaf8c67dbb67676c0cfef0eabbd788",
     "equity.css": "66e1890c6231253ffab2ff6f863c2e8047a3ad5eec487e20f02c65a379918e0b",
     "FUNCTIONAL_SPEC.md": "5063307b54778182464ef471dc47e7801ee86f38579210f3f65bad8d70a6c165",
     "skills/trade-calculator-guardrails/SKILL.md": "a726a534e041b620cec63a3fba3c4c38df11801f6d9e640e71af421f8fc4d06b",
