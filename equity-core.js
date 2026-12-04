@@ -40,7 +40,7 @@ function model(o){
   const logs=ks.map(k=>Math.log(o.start)+k*Math.log1p(s.win)+(trades-k)*Math.log1p(-s.loss));
   rows.push({week,trades,ks,logs,...(o.startDate?{date:dateAdd(o.startDate,week*7)}:{})});
  }
- const plan=o.startDate?datePlan(o):null;return {options:o,rate:s.rate,loss:s.loss,win:s.win,rows,...(plan?{dates:plan,target:{...endpoint(o,plan.trades),date:plan.targetDate}}:{})};
+ const plan=o.startDate?datePlan(o):null;return {options:o,rate:s.rate,loss:s.loss,win:s.win,rows,...(plan?{dates:plan,observed:{...endpoint(o,Math.floor(o.events+.5)),date:o.asOfDate},target:{...endpoint(o,plan.trades),date:plan.targetDate}}:{})};
 }
 function percentile(o,week,balance){
  const s=validate(o);if(!Number.isInteger(week)||week<0||week>o.weeks||!Number.isFinite(balance)||balance<0)throw Error('Actual balance needs a valid modeled week and a non-negative finite balance.');
