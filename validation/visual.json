@@ -47,5 +47,7 @@
   "limits": "Initial floating position is browser-controlled. Title-bar drag was exercised, but absolute screen coordinates are not recorded. CSV generation is covered by implementation/source review; this pass did not save a browser download to the user's Downloads folder.",
   "focusedUpdateEvidence": "comparison-ranges.json",
   "latestDateAndChartUpdate": "date-flow.json",
-  "finalCleanChartSourceCommit": "ba5a9d2d7a55e75443581f05ac6860ace2d41653"
+  "finalCleanChartSourceCommit": "ba5a9d2d7a55e75443581f05ac6860ace2d41653",
+  "latestKeyDatesRepair": "key-date-flow.json",
+  "finalKeyDateSourceCommit": "b1f4cc90bb932a49b5bb03686cad10bb9ae62778"
 }

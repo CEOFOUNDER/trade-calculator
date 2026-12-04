@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-04T20:24:05.860Z",
+  "checkedAt": "2026-12-04T20:55:42.829Z",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
-  "verifiedAppSourceCommit": "ba5a9d2d7a55e75443581f05ac6860ace2d41653",
+  "verifiedAppSourceCommit": "b1f4cc90bb932a49b5bb03686cad10bb9ae62778",
   "httpAndSourceChecks": [
     {
       "path": "index.html",
@@ -14,35 +14,35 @@
       "path": "equity.html",
       "url": "https://ceofounder.github.io/trade-calculator/equity.html",
       "status": 200,
-      "sha256": "c4f07cd572e09d8bc3fd3b94132a8f3fc540822ff0fbe7c334522d99600b7d96",
+      "sha256": "4eef5e515ddbc0516e498bee1f8296878a05f75c33a76c0a551bb537f87e4a01",
       "matchesCommittedSource": true
     },
     {
       "path": "equity-core.js",
       "url": "https://ceofounder.github.io/trade-calculator/equity-core.js",
       "status": 200,
-      "sha256": "9a96b9dab4fb945ca907fbb2b2148c54d6839b0422562e06bda53854da781b59",
+      "sha256": "629a98d8c7461c4aaef8f01fd512efe9be315e216ce6d0452a94445763ac570f",
       "matchesCommittedSource": true
     },
     {
       "path": "equity-worker.js",
       "url": "https://ceofounder.github.io/trade-calculator/equity-worker.js",
       "status": 200,
-      "sha256": "0f44703783a38f2f9d69e2aaa54dacad015fd6383dbb8ee6debb388791e8b588",
+      "sha256": "9756c5bbdb87bf5edf4ad7fa60a5da69384dee5b495496f9bb75d354822515c6",
       "matchesCommittedSource": true
     },
     {
       "path": "equity-ui.js",
       "url": "https://ceofounder.github.io/trade-calculator/equity-ui.js",
       "status": 200,
-      "sha256": "f9b587855183d62d58070f7b6bebe0c2a70ad93562c291350f9bde4533ed64f1",
+      "sha256": "ccfb908267f7ec8491e61f0005b45e29e2f05e6bcf34735f95242c0adbf8f32c",
       "matchesCommittedSource": true
     },
     {
       "path": "equity.css",
       "url": "https://ceofounder.github.io/trade-calculator/equity.css",
       "status": 200,
-      "sha256": "26d29d490292de10ffaf83e3d734ce63ad65992ff40bd1db3f92e2fe2c6977e3",
+      "sha256": "722da03032124a5ccef45ea31b47ed18b6cc9704dddb9c376c46ad4936e9affa",
       "matchesCommittedSource": true
     }
   ],

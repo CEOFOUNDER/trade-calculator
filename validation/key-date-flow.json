@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-04T20:58:04.744Z",
+  "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
+  "testedAppSourceCommit": "b1f4cc90bb932a49b5bb03686cad10bb9ae62778",
+  "browser": "Native Windows desktop Chrome; actual rendered screenshots inspected locally",
+  "checks": {
+    "groupedStartEquityRecordedDateCountTodayAndLookahead": true,
+    "todayVisibleSeparatelyAndReadOnly": true,
+    "targetExplicitlyFromToday": true,
+    "elapsedDaysExplicitlyStartToRecordedAsOf": true,
+    "defaultAsOf45Today45Target61": true,
+    "arbitraryEquity800Recorded52Over26DaysToday56Target76": true,
+    "calibrationFixedWhenTodayChangesAutomated": true,
+    "todayFollowingAndCustomComparisonModesAutomated": true,
+    "leapDSTYearArithmeticPassed": true,
+    "nonWeekPastActualComparison43EventsPassed": true,
+    "futureActualRejectedAndNotSaved": true,
+    "legacyWeeklyNoteRawValuePreserved": true,
+    "legacyNoteDateUnconfirmedReviewVisible": true,
+    "legacyEntryExcludedFromObservedChartTableAndPercentiles": true,
+    "futureSavedDatedFlagsPersistAfterDatePassesAutomated": true,
+    "temporaryDatedFixturesCleared": true,
+    "todaySummaryLineBreakFixVisuallyVerified": true,
+    "linearAndLogChartsVisuallyVerified": true,
+    "chartWindows12_26_52Rerendered": true,
+    "calendarAxisAndRoleKeyVisible": true,
+    "calculatorLongShortRRR1And2Retested": true,
+    "nativeFloatingInputsAndReturnRetested": true,
+    "navigationAndBothToolSessionStatesRetained": true,
+    "calculatorSourceHashUnchanged": true,
+    "installedGuardrailsMatchesRepository": true
+  },
+  "examples": {
+    "defaultOnToday20261204": {
+      "start": "2026-11-06",
+      "asOf": "2026-12-04",
+      "recordedEvents": 45,
+      "calibrationDays": 28,
+      "todayEvents": 45,
+      "target": "2026-12-14",
+      "targetEvents": 61
+    },
+    "distinctDatesNativeCase": {
+      "equity": 800,
+      "start": "2026-11-06",
+      "asOf": "2026-12-02",
+      "recordedEvents": 52,
+      "calibrationDays": 26,
+      "today": "2026-12-04",
+      "todayEvents": 56,
+      "target": "2026-12-14",
+      "targetEvents": 76
+    },
+    "dayRolloverAutomated": {
+      "fixedAsOf": "2026-12-04",
+      "fixedRecordedCount": 45,
+      "today": "2026-12-05",
+      "todayEvents": 47,
+      "target": "2026-12-15",
+      "targetEvents": 63
+    }
+  },
+  "evidence": [
+    "current.json",
+    "key-date-timezones.json",
+    "live-http.json"
+  ],
+  "screenshotsPublished": false,
+  "notes": [
+    "User requested no public user-data screenshots after prior approval-review rejection. This update saves text evidence only; no screenshot upload was attempted.",
+    "A pre-existing week-keyed session entry was preserved as an undated unconfirmed note, not asserted to be a real observed balance and not assigned a future observation date.",
+    "Native QA briefly entered a disposable dated balance for a past non-week date; it was cleared. Original legacy notes stayed saved. No QA actual entry remains.",
+    "External voice-chat overlay covers part of some browser views; it is outside the app. Date grouping, summary line breaks, chart axes/role labels and provenance review were inspected directly.",
+    "Calendar rollover and future-flag persistence were tested with a deterministic clock; OS/browser clock was not changed. Source workbook stayed untouched; no installs or cloud file downloads.",
+    "Final user settings restored: start500 on6Nov, recorded45 as of4Dec, X10 fromToday, 52 modeled weeks, first26 chart weeks, Linear/USD, comparison UseToday."
+  ]
+}
