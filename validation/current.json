@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T19:59:05.936Z",
+  "checkedAt": "2026-12-04T20:02:26.611Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -10,7 +10,7 @@
     },
     "equity-test.cjs": {
       "passed": true,
-      "output": "PASS: confirmed ±44 sizing, half-up weekly pace, binomial PMF, validated n=850 reference quantiles, tied actual percentiles, 0/100% wins, invalid inputs and bounded 520-week log-space calculation.\nPASS: linked dates, 45 observed / 61 target events, leap/DST calendar arithmetic, bounds, weekly dates, independent target quantiles.",
+      "output": "PASS: confirmed ±44 sizing, half-up weekly pace, binomial PMF, validated n=850 reference quantiles, tied actual percentiles, 0/100% wins, invalid inputs and bounded 520-week log-space calculation.\nPASS: linked dates, 45 observed / 61 target events, leap/DST calendar arithmetic, bounds, weekly dates, independent target quantiles.\nPASS: arbitrary balances, event counts and year/leap/DST date pairs; independent target/weekly sizing and dates.",
       "error": ""
     },
     "ui-test.cjs": {
@@ -62,12 +62,12 @@
   },
   "sourceSha256": {
     "index.html": "e264c52eb2ad5587315be5b1ce00c66721282ae64a4a12dc3804c007213a2c25",
-    "equity.html": "ee21559462e8e78905987d731a0e15b00d2fb31e0ae9cdfc9b9b716ed0341d1f",
+    "equity.html": "f1bc0daf34bccfc7c235f0de487e3bc64aa2170db5cf70aec953bfb741a9f405",
     "equity-core.js": "5e2da9c2de869a516bf4c8d4f1083761d5c1b984855fd81e6c47f07de053ddf4",
-    "equity-worker.js": "6c4fdd1b7af23c5ac5beb68b6d56ff1efd9b5ce5011e7e300cd8b0fb591cbfb0",
-    "equity-ui.js": "3494e02f4fe15499aa45e6c7f55f03bd693a8dc368a2c864a59b9c9ae9e51361",
+    "equity-worker.js": "cca52905d1b4edb6f0cddf2f5b3547d22f334f76733ea6f1f3e86c80ea766ffd",
+    "equity-ui.js": "a53c68ea74f71d799222d483edf833af048d5b2bf86a9293cb22c3a005576256",
     "equity.css": "99f95320a4c5693b5830e9209a1681cdcbb179752c0df280f47e75da01e81c12",
-    "FUNCTIONAL_SPEC.md": "c33bcc9e5462015eed2ab68395d239be43d13b91cb289401fcf3d6b84d6f281c",
+    "FUNCTIONAL_SPEC.md": "d1788b764bd2546d79162e767405450113f9e9c5444bedec2e8078eaad9eefbc",
     "skills/trade-calculator-guardrails/SKILL.md": "02a88c4cc9d0fbedbddb4788e23947ff354f786718bcbe47022d5d3658a1f99c",
     "reference/simulate.py": "60cd78bfee9cb930742ce03ffefe5f66087918077d8865827a9f1188a12ec3f7",
     "reference/chart_template.html": "35fb52fffe8b820bea6820b2d0dd6b10fa32fb389e566a6412b06f4015f8c360",
