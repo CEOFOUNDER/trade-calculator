@@ -1,8 +1,8 @@
 {
   "scope": "CSV exit test module; existing module source changes restricted to navigation links",
-  "automated": "threshold-test.cjs passed, including parsing, threshold outcomes, both-hit bounds, deterministic every-row totals, validation, UI and stale-file-read cancellation",
+  "automated": "threshold-test.cjs passed: capped recorded final Return %, independent compounding, starting-equity scaling, +/-44 equivalence, inclusive boundaries, ordering, CSV/pair validation, read-only model inputs, audits, UI and stale-read cancellation",
   "regression": "verify.cjs passed all calculator, equity, UI and threshold suites; 108 spread-adjusted cases; original calculator calculation script unchanged",
-  "localSourceChecks": "Both authorized CSVs reproduced earlier totals; no CSV contents or screenshots published",
-  "visual": "Pending live browser verification; existing validation/visual.json applies to earlier modules only",
-  "method": "Fixed entries/sizes; exact threshold fills; not a price-by-price strategy rerun; both-hit order remains unresolved"
+  "localSourceChecks": "Default equity500/margin50/leverage10/threshold2.24: natural gas245 records ending15918.175674063763, gold431 ending36892.944236585055. No user CSVs or screenshots committed",
+  "visual": "Updated replay pending live verification; earlier evidence refers to prior excursion version",
+  "method": "Cap each final recorded percentage at +/-threshold, then resize each trade with equity-model sizing. No excursions or first-hit inference. Model state read-only."
 }

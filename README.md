@@ -28,5 +28,4 @@ Full specification: [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md). Historical Python 
 
 ## CSV exit test
 
-The third navigation button opens threshold.html. Choose a TradingView-style trade CSV, enter a position threshold (default 2.24%), then compute original/revised totals and a downloadable every-row audit. Processing stays in the browser. Both-hit trades show bounds because excursion exports lack first-hit timing. No changes to calculator or equity model calculations. Run node threshold-test.cjs for this module. See FUNCTIONAL_SPEC.md for exact assumptions.
-
+The third button opens threshold.html. Upload a trade CSV and cap each recorded final Return % at +/- the threshold (default 2.24%). Starting equity, margin and leverage import read-only from Equity Modeling in this tab, defaulting to 500/50%/10x. Resize each event and show closing equity, net P&L, every trade calculation and a downloadable audit. No excursions or intratrade first-hit assumptions. Existing calculator/model state and calculations are unchanged. Run node threshold-test.cjs. See FUNCTIONAL_SPEC.md for exact rules.

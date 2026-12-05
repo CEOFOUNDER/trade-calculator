@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
-const root=__dirname,hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
+const root=__dirname,hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n')).digest('hex');
 const tests={};for(const file of ['test.cjs','equity-test.cjs','ui-test.cjs','threshold-test.cjs']){const r=cp.spawnSync(process.execPath,[path.join(root,file)],{encoding:'utf8',timeout:30000});tests[file]={passed:r.status===0,output:r.stdout.trim(),error:r.stderr.trim()};assert.equal(r.status,0,r.stderr);}
 const current=fs.readFileSync(path.join(root,'index.html'),'utf8'),baseline=fs.readFileSync(path.join(root,'baseline/index.html'),'utf8');
 const currentScript=current.match(/<script>([\s\S]*?)<\/script>/)[1],oldScript=baseline.match(/<script>([\s\S]*?)<\/script>/)[1];
