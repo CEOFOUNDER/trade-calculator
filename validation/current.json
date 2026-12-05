@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T08:42:32.361Z",
+  "checkedAt": "2026-12-05T12:01:41.022Z",
   "runtime": "v24.22.3",
   "canonicalUrl": "https://ceofounder.github.io/trade-calculator/",
   "tests": {
@@ -16,6 +16,11 @@
     "ui-test.cjs": {
       "passed": true,
       "output": "Date UI assertions cover default and arbitrary equity/events/date pairs, derived days, target and observation ranges, weekly dates, edited actual percentiles, session restoration and legacy state migration.\nPASS: UI worker completion; 13/27 table rows; empty actuals; actual percentile/overlay; finite SVG coordinates; linear/log zero handling; changed-assumption invalidation; horizon edits; session state; trade navigation values and direction. Rendering logic tested without visual browser verification.\nPASS: monetary linear/log axis labels and currency; floating close retains original navigation order and state.",
+      "error": ""
+    },
+    "threshold-test.cjs": {
+      "passed": true,
+      "output": "PASS threshold computation, CSV parsing, every-row audit, determinism, validation, UI and stale-file cancellation.",
       "error": ""
     }
   },
@@ -61,13 +66,17 @@
     "standardQuickValidator": "Not run successfully: bundled Python lacks PyYAML; no package was installed. Frontmatter/name/spec linkage checked directly."
   },
   "sourceSha256": {
-    "index.html": "6a13234daeaf9cf2a3834a3188815ee005e8a1b1f2c12703ab77834ddecd009b",
-    "equity.html": "997a779f44a82803e75b84c2a773762b2ab5ee9a1725379e56b3451f8250f9f4",
+    "threshold.html": "6bec88e75de09c977dee1d35ffcbe409873e7f02a95cc1ad0ed5953817a3aae4",
+    "threshold-core.js": "a6e361edbf9fab9ce7fe72a6fcb498c2ac955542f94515d47d33d8fe0efb493c",
+    "threshold-ui.js": "d2eb40212ebd5dc62db493aed650e37cea0efb9f452065050f412857f98713f6",
+    "threshold.css": "c3c1650e4f05e85bf031ee0d683debfc5b80c52f8ad0a633d255095b199755e8",
+    "index.html": "743299346c0bc2af147d92ce3eebb2615969a4444023f68325f5761ef28f044f",
+    "equity.html": "8837bf7b0bc89039ea78eb4fbb9067dbc21d7f11a65cc6269b9baec5d9b9cfea",
     "equity-core.js": "5a0f01791de1e459b6c41700b951cc4b4ee9df3863d7ae567061cdf30dac7538",
     "equity-worker.js": "bd02a73512c857c740a7ef1a96d1bd9d93db26400cf103fb2f64f207728da094",
     "equity-ui.js": "e3244ac380a5169683a33c6d29f4caa7c6d6c639d085a379e6b76e1f6882aa2e",
     "equity.css": "a55399920cd6017777cde63c4c4a00130b214f525ca5f0655d99ec36c5a4a143",
-    "FUNCTIONAL_SPEC.md": "413b9642a1bd59f5737f08496634a645294212d8c3a79cac06bf63935837abe9",
+    "FUNCTIONAL_SPEC.md": "036b605b2b170236370dadf2c021af0ddd1fd889c52d7db21bad3e18e7abe7a8",
     "skills/trade-calculator-guardrails/SKILL.md": "72a2e27bbc49c389f243a638bf1bbeeee83effbdff7ff3743ed69de753efae11",
     "reference/simulate.py": "887b4d5b3113416385f42b5e2733b5c831df6c472e24ca953895ee619ebe1a85",
     "reference/chart_template.html": "35fb52fffe8b820bea6820b2d0dd6b10fa32fb389e566a6412b06f4015f8c360",

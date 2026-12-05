@@ -1,0 +1,8 @@
+{
+  "scope": "CSV exit test module; existing module source changes restricted to navigation links",
+  "automated": "threshold-test.cjs passed, including parsing, threshold outcomes, both-hit bounds, deterministic every-row totals, validation, UI and stale-file-read cancellation",
+  "regression": "verify.cjs passed all calculator, equity, UI and threshold suites; 108 spread-adjusted cases; original calculator calculation script unchanged",
+  "localSourceChecks": "Both authorized CSVs reproduced earlier totals; no CSV contents or screenshots published",
+  "visual": "Pending live browser verification; existing validation/visual.json applies to earlier modules only",
+  "method": "Fixed entries/sizes; exact threshold fills; not a price-by-price strategy rerun; both-hit order remains unresolved"
+}

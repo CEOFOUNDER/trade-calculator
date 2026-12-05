@@ -110,6 +110,16 @@ Older week-keyed entries have NO confirmed observation date or reliable provenan
 
 SessionStorage.equityModelState schema2 stores assumption strings, fixed start/as-of/ahead, display choices, selected week, compareDate, comparisonMode(today/custom), legacy actuals, datedActuals and persistent unconfirmedDated flags. Today is read afresh, not restored as a stale date. Legacy sessions without dates use anchored defaults and derive days, ignoring old independently edited day counts. Existing selected comparison dates remain custom; fresh sessions default to Today. Storage failures are tolerated. Session data is not a durable ledger or cross-device synchronization.
 
+## CSV exit test — separate third view
+
+`threshold.html` is a third App views button, independent of calculator/model calculations and session state. Only navigation changes in the existing views. Local browser computation with one CSV input (10 MB maximum), one threshold input (default 2.24%; finite >0 and <100), and Compute results. No upload/server/persistence or dependencies. Editing either input clears results; stale file reads cannot render over changed inputs.
+
+`threshold-core.js` parses quoted CSV/BOM/CRLF and validates Trade number, Type, Date and time, Size (value), Net PnL USD and Favorable/Adverse excursion USD. One entry and at most one exit per ID; matching direction and repeated position/P&L required. Open entries counted/excluded; exported partial-close records remain separate. Invalid input fails explicitly.
+
+Per exit, T=position value×threshold/100. Favorable>=T alone yields +T; adverse<=−T alone yields −T; neither retains Net PnL. Both yields [−T,+T], first-hit order unavailable. Sum without rounding; retain recorded entries/sizes. Show original sum, revised bounds, category counts and source cumulative discrepancy. Every source row appears in an audit with row number, trade/date/type, status, position, threshold, excursions, original/revised amounts and running totals. Download unrounded audit CSV with spreadsheet formula-leading strings neutralized; render uploaded content as text.
+
+This is a fixed-entry excursion approximation, not a price-by-price rerun. Assume exact threshold fills; no added spread/slippage/gaps/funding or reconstructed fees. Nonzero commissions flagged. Rounded source excursions may affect near-threshold cases; earlier exits can alter future entries. Bounds are not probabilities. No win-rate recommendation or inferred account drawdown. `threshold-test.cjs` checks deterministic totals, thresholds, ambiguity, CSV quoting, entry exclusion, open entries, invalid data, UI rendering and stale-read cancellation. User CSVs and screenshots are not committed.
+
 ## 4. Provenance, verification and publication
 
 Repository baseline/ retains the pre-modeling calculator and source commit a9d0234140e1fb81ad979b82070d598c1be4714f. reference/simulate.py, chart_template.html, README.txt and validation.json retain original supplied Python source/evidence. Workbook stays user-owned, unchanged and uncommitted; locked workbook access is not retried. Python requires existing numpy/openpyxl and approved workbook access; browser uses no Python. Historical Python retains original horizon/provenance while app uses clarified calendar pace and exact after-event distributions.

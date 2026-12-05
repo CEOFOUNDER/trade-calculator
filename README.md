@@ -25,3 +25,8 @@ Strategy defaults67% independent wins,50% CURRENT-equity margin,10x leverage,Ris
 Compare actual equity on any explicit date; modeled future dates are viewable, but observed balances must be dated on/before Today. Same-date percentile and range membership use exact cumulative event count. Future/unconfirmed saved values and legacy week-keyed notes are preserved but cannot masquerade as dated observations. Weekly model reference, dated table, currency labels, linear/log chart and12/26/all views remain available. Total Projected weeks starts at Start, independently of Today lookahead.
 
 Full specification: [FUNCTIONAL_SPEC.md](FUNCTIONAL_SPEC.md). Historical Python reference: [reference/simulate.py](reference/simulate.py). Run node verify.cjs; after Pages deployment run node live-verify.cjs <source commit>. Test evidence lives in validation/. Reusable skill: [skills/trade-calculator-guardrails/SKILL.md](skills/trade-calculator-guardrails/SKILL.md), installed as $trade-calculator-guardrails. No public user-data screenshots after approval-review rejection; text evidence remains in GitHub.
+
+## CSV exit test
+
+The third navigation button opens threshold.html. Choose a TradingView-style trade CSV, enter a position threshold (default 2.24%), then compute original/revised totals and a downloadable every-row audit. Processing stays in the browser. Both-hit trades show bounds because excursion exports lack first-hit timing. No changes to calculator or equity model calculations. Run node threshold-test.cjs for this module. See FUNCTIONAL_SPEC.md for exact assumptions.
+
