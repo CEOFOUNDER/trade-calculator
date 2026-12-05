@@ -121,3 +121,15 @@ node verify.cjs runs suites, checks original calculator math/validation and skil
 Publish on existing main/root Pages at https://ceofounder.github.io/trade-calculator/ with expected-head protection. Verify final terminal deployment status and live source/rendered behavior. Keep this specification, code, tests, README and skills/trade-calculator-guardrails/SKILL.md aligned. Installed invocation $trade-calculator-guardrails; personal source must match repository source. Runtime release query tokens prevent mixed cached assets.
 
 No screenshots of user data are published to public GitHub after automatic approval review rejected that action; local captures may be inspected, text validation may be saved. Earlier visual/evidence records remain historical; latest scoped evidence identifies its tested source and precise limits. No packages/runtimes are installed by this app workflow.
+
+## Appendix A — Learning questions and why they matter
+
+Purpose: understand how the program calculates a range of possible future account balances.
+
+| Question | Why it matters |
+|---|---|
+| 1. What can happen after three draws? | We need the complete set of possibilities before calculating their probabilities. |
+| 2. How many sequences contain a chosen number of wins? | We must count every way to reach that win total so we don't understate its probability. |
+| 3. How likely is each possible win total? | These probabilities let us distinguish common results from unlikely ones. |
+| 4. How does the number of draws affect deviation from the assumed win rate? | This explains how the spread of observed win percentages changes with sample size. |
+| 5. What range of account balances could the strategy produce at a chosen endpoint? | Converting win totals into compounded balances gives the model's median and probability ranges. |
