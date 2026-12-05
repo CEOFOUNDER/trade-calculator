@@ -1,5 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const defaultMove=html.match(/id="move"[^>]*value="([^"]+)"/)[1];
+assert.equal(defaultMove,'2.24');
 const values={bid:'105.51',ask:'106.32',rrr:'1',move:'1',decimals:'4'};
 const els={};
 const document={getElementById(id){return els[id]??={value:values[id]??'',textContent:'',hidden:id.endsWith('Panel'),attrs:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(){}}},querySelectorAll(){return []}};
@@ -30,3 +32,6 @@ els.bid.value='105.51';els.ask.value='106.32';els.decimals.value='4';els.rrr.val
 console.log('PASS: editable 2% move with RRR 2 in both directions and empty/invalid movement rejection.');
 
 ctx.window={};ctx.openCompactWindow();assert.match(els.windowMessage.textContent,/desktop Chrome or Edge/);console.log('PASS: unsupported browsers receive clear floating-window instructions.');
+
+els.bid.value='105.51';els.ask.value='106.32';els.rrr.value='1';els.move.value=defaultMove;els.decimals.value='4';ctx.chooseDirection('long');assert.equal(els.longSL.textContent,'103.9475');assert.equal(els.longTP.textContent,'108.6925');ctx.chooseDirection('short');assert.equal(els.shortSL.textContent,'107.8825');assert.equal(els.shortTP.textContent,'103.1375');
+console.log('PASS: fresh risk distance defaults to 2.24% with correct long/short levels.');

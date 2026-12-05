@@ -19,7 +19,7 @@ Maintained reference for the implementation in this repository. Canonical entry 
 | Price decimal places | 4 | Integer 0–10; display precision, not exchange tick size |
 | SELL / bid | 105.51 | Positive finite closing-sell/open-short quote |
 | BUY / ask | 106.32 | Positive finite opening-buy/closing-short quote; ask ≥ bid |
-| Risk distance (%) | 1 | Positive finite percentage of mid-price; planned loss after spread |
+| Risk distance (%) | 2.24 | Positive finite percentage of mid-price; planned loss after spread |
 | Reward / risk (RRR) | 1 | Positive finite reward divided by risk; 1 means 1:1 |
 
 No direction is selected by default. Long and Short are exclusive controls. Inputs update calculations immediately; results appear only for the selected direction. Session restoration may restore a previous selection.
@@ -37,7 +37,7 @@ Actual quote-side distances are entry − SL = D and TP − entry = R for Long, 
 
 Reject crossed or nonpositive/non-finite quotes, invalid percentage/RRR, risk D ≤ current spread (stop could already trigger), nonpositive or non-finite SL/TP, and display rounding that collapses entry/SL/TP order. Invalid inputs clear midpoint, spread and all displayed prices and show an error; no stale valid prices remain. Rounded displayed levels can differ slightly from unrounded risk/reward. The app does not round to tick size or guarantee fills.
 
-Example at defaults: M 105.915, S 0.81, D=R=1.05915. Long entry 106.32, SL 105.26085, TP 107.37915. Short entry 105.51, SL 106.56915, TP 104.45085. Both planned risk and reward after spread = 1.05915 per unit. Output is formatted to the selected decimal places; planned after-spread ratio is shown to three decimals.
+Example at 1% risk distance (other inputs at defaults): M 105.915, S 0.81, D=R=1.05915. Long entry 106.32, SL 105.26085, TP 107.37915. Short entry 105.51, SL 106.56915, TP 104.45085. Both planned risk and reward after spread = 1.05915 per unit. Output is formatted to the selected decimal places; planned after-spread ratio is shown to three decimals.
 
 ### Compact and floating behavior
 
